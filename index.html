@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)https://wguexams.github.io/D332/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q98PCV1Q15"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q98PCV1Q15');
+</script>
+
+<title>WGUEXAMS — Network+ N10-009 Practice Exam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#001731">
+<meta property="og:title" content="WGU Exams — Network+ N10-009 Practice Exam"><meta property="og:description" content="Free interactive CompTIA Network+ (N10-009) performance-based practice. No sign-up."><meta property="og:type" content="website">
+<style>
+
+:root{
+  --bg:#eef1f4;
+  --panel:#ffffff;
+  --panel-2:#f7f9fb;
+  --panel-3:#eef1f4;
+  --border:#d7dee6;
+  --border-soft:#e6ebf0;
+  --text:#12161c;
+  --text-dim:#48505c;
+  --text-faint:#8993a1;
+  --cyan:#2563eb;
+  --cyan-dim:#1d4ed8;
+  --red:#d6484d;
+  --green:#1c9a57;
+  --amber:#b4790a;
+  --sev-bg:#fbe1e2; --sev-text:#8a1f24; --sev-border:#eab8ba;
+  --badge-good-bg:#dcf7e6; --badge-good-text:#116638;
+  --badge-bad-bg:#fbe1e2; --badge-bad-text:#8a1f24;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;min-height:100vh;}
+::selection{background:var(--cyan-dim);color:#fff;}
+
+/* ---------- Landing screen ---------- */
+#landingScreen{min-height:100vh;background:#eef1f4;color:#12161c;font-family:'Inter',system-ui,-apple-system,sans-serif;}
+#landingScreen .menu-inner{max-width:720px;margin:0 auto;padding:4rem 2rem 5rem;}
+#landingScreen .menu-top{margin-bottom:2.6rem;text-align:center;}
+#landingScreen .menu-top h1{font-size:21px;font-weight:600;font-family:'Space Grotesk',sans-serif;color:#12161c;margin:0;}
+#landingScreen .menu-top .menu-sub{font-size:13.5px;color:#48505c;margin-top:6px;}
+#landingScreen .exams-btn-fixed{position:fixed;bottom:24px;left:40px;z-index:1000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15.5px;padding:15px 34px;border-radius:10px;background:#ffffff;color:#12161c;border:1px solid #d7dee6;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:all .15s ease;box-shadow:0 10px 30px rgba(18,22,28,0.08);}
+#landingScreen .exams-btn-fixed:hover{border-color:#1d4ed8;background:#f7f9fb;}
+@media(max-width:600px){#landingScreen .exams-btn-fixed{left:50%;transform:translateX(-50%);bottom:90px;}#landingScreen .exams-btn-fixed:hover{transform:translateX(-50%) translateY(-1px);}}
+#landingScreen .coffee-btn-big{display:inline-flex;align-items:center;gap:16px;background:#FFDD00;border:none;border-radius:99px;padding:26px 52px;font-size:28px;font-weight:800;color:#000;cursor:pointer;text-decoration:none;box-shadow:0 14px 40px rgba(255,221,0,0.25);transition:transform .15s,box-shadow .15s;font-family:system-ui,-apple-system,sans-serif;margin-top:36px;}
+#landingScreen .coffee-btn-big:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 50px rgba(255,221,0,0.35);}
+#landingScreen .coffee-btn-big span{font-size:40px;}
+@media(max-width:600px){#landingScreen .coffee-btn-big{padding:18px 32px;font-size:20px;gap:12px;}#landingScreen .coffee-btn-big span{font-size:30px;}}
+#landingScreen .begin-btn-fixed{position:fixed;bottom:24px;right:40px;z-index:1000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15.5px;padding:15px 34px;border-radius:10px;background:#2563eb;color:#fff;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:all .15s ease;box-shadow:0 10px 30px rgba(37,99,235,0.3);}
+#landingScreen .begin-btn-fixed:hover{filter:brightness(1.08);transform:translateY(-1px);}
+@media(max-width:600px){#landingScreen .begin-btn-fixed{right:50%;transform:translateX(50%);bottom:20px;}#landingScreen .begin-btn-fixed:hover{transform:translateX(50%) translateY(-1px);}#landingScreen .exams-btn-fixed,#landingScreen .begin-btn-fixed{width:calc(100% - 40px);justify-content:center;}}
+
+/* ---------- Exam chrome (ticket bar / flag bar / bottom bar) ---------- */
+#examChrome{position:fixed;top:0;left:0;right:0;width:100%;z-index:200;display:none;}
+.examtop{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#eaf1ff;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;font-family:'Inter',sans-serif;gap:12px;}
+.examtop-left{background:none;border:none;color:#eaf1ff;font-size:15px;font-weight:600;cursor:pointer;padding:0;font-family:'Space Grotesk',sans-serif;text-align:left;}
+.examtop-left:hover{text-decoration:underline;}
+.examtop-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;}
+.examtop-row{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#dbeafe;white-space:nowrap;}
+.examflagbar{background:#4a7fd6;display:flex;justify-content:flex-end;padding:8px 22px;}
+.examflagbtn{background:none;border:none;color:#0d2b6b;font-weight:600;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;transition:background .15s ease;}
+.examflagbtn:hover{background:rgba(255,255,255,0.25);}
+.examflagbtn.flagged{background:#fff;color:#b5390b;}
+.examflagbtn.flagged svg{fill:#b5390b;}
+#examBottom{position:fixed;bottom:0;left:0;right:0;width:100%;z-index:200;background:linear-gradient(180deg,#1d4ed8,#2563eb);display:none;justify-content:flex-end;gap:14px;padding:12px 22px;}
+.prevnext-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.25);color:#eaf1ff;padding:9px 18px;border-radius:7px;font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s ease;}
+.prevnext-btn:hover{background:rgba(255,255,255,0.18);}
+.prevnext-btn:disabled{cursor:default;opacity:.4;pointer-events:none;}
+body.has-exam-chrome{overflow:hidden;height:100vh;}
+body.has-exam-chrome #examScroll{position:fixed;top:100px;bottom:76px;left:0;right:0;overflow-y:auto;overflow-x:hidden;}
+#examScroll{scrollbar-gutter:stable;display:none;}
+
+.wrap{max-width:980px;margin:0 auto;padding:26px 24px 60px;}
+
+/* ---------- Brief / incident-style header ---------- */
+.brief{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;}
+@media(max-width:640px){.brief{grid-template-columns:1fr;}.doc-btns{justify-content:flex-start;}}
+.brief h1{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0;font-weight:600;color:var(--text);display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.sev-chip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:0.5px;background:var(--sev-bg);color:var(--sev-text);border:1px solid var(--sev-border);padding:3px 9px;border-radius:5px;}
+.doc-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.doc-btn{display:flex;align-items:center;gap:9px;border:none;color:#fff;padding:10px 16px;border-radius:9px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .15s ease;background:linear-gradient(180deg,#2563eb,#1d4ed8);}
+.doc-btn:hover{filter:brightness(1.08);}
+
+.qread-overlay{position:fixed;inset:0;background:rgba(10,14,20,0.55);display:none;align-items:center;justify-content:center;z-index:300;padding:20px;}
+.qread-overlay.show{display:flex;}
+.qread-modal{width:min(720px,95vw);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,0.25);}
+.qread-bar{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#eaf1ff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;border-top-left-radius:12px;border-top-right-radius:12px;}
+.qread-bar .title{display:flex;align-items:center;gap:10px;}
+.qx-close{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;border:none;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.qread-body{padding:20px 22px;font-size:14px;line-height:1.7;color:var(--text-dim);}
+.qread-body p{margin:0 0 12px;}
+.qread-body p:last-child{margin-bottom:0;}
+.qread-body strong{color:var(--text);}
+
+/* ---------- Terminal / output panels ---------- */
+.term-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-bottom:22px;overflow:hidden;}
+.term-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--panel-2);flex-wrap:wrap;}
+.term-tab{padding:12px 22px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:var(--text-dim);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s ease;background:none;border-left:none;border-right:none;border-top:none;}
+.term-tab.active{color:var(--cyan);border-bottom-color:var(--cyan);background:var(--panel-3);}
+.term-body{background:#050a0f;padding:16px 18px;max-height:380px;overflow:auto;}
+.term-body pre{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.6;color:#c9d6e0;white-space:pre-wrap;word-break:break-word;}
+
+/* ---------- Generic section card ---------- */
+.section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:22px;}
+.section h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 4px;color:var(--text);font-weight:600;}
+.section .sub{color:var(--text-faint);font-size:12.5px;margin-bottom:18px;font-family:'IBM Plex Mono',monospace;}
+
+/* ---------- Findings / answer grid ---------- */
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:700px){.answer-grid{grid-template-columns:1fr;}}
+.qbox{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:10px;padding:16px 18px;}
+.qbox.actions-box{grid-column:1 / -1;}
+.qbox label{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:var(--text);margin-bottom:10px;}
+.qbox select{width:100%;background:var(--panel-3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;cursor:pointer;}
+.fb{font-size:12px;font-family:'IBM Plex Mono',monospace;min-height:16px;margin-top:6px;}
+.fb.correct{color:var(--green);}
+.fb.incorrect{color:var(--red);}
+
+.chk-list{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;}
+.chk{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:13.5px;color:var(--text-dim);cursor:pointer;border-bottom:1px solid var(--border-soft);background:var(--panel-3);}
+.chk:last-child{border-bottom:none;}
+.chk:hover{background:var(--panel-2);color:var(--text);}
+.chk input{width:17px;height:17px;flex-shrink:0;accent-color:var(--cyan);}
+.chk .badge{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:4px;display:none;white-space:nowrap;flex:none;}
+.chk .badge.correct{display:inline-block;background:var(--badge-good-bg);color:var(--badge-good-text);}
+.chk .badge.incorrect{display:inline-block;background:var(--badge-bad-bg);color:var(--badge-bad-text);}
+
+/* ---------- Actions row ---------- */
+.actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center;}
+.btn{font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .15s ease;}
+.btn-primary{background:var(--cyan);color:#fff;}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text-dim);}
+.btn-ghost:hover{background:var(--panel-2);color:var(--text);}
+.score-pill{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:9px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text-dim);display:none;}
+.score-pill.show{display:inline-block;}
+.score-pill.full{border-color:var(--green);color:var(--green);}
+.score-pill.partial{border-color:var(--amber);color:var(--amber);}
+
+/* ---------- Analysis / explanation ---------- */
+.analysis{margin-top:20px;border-top:1px solid var(--border-soft);padding-top:18px;display:none;}
+.analysis.show{display:block;}
+.analysis h3{font-family:'Space Grotesk',sans-serif;font-size:14px;margin:0 0 12px;color:var(--cyan);}
+.mcq-ref{display:block;margin-top:8px;font-size:12px;color:#4d8a1f;}
+  .analysis p{margin:0 0 10px;font-size:13.5px;color:var(--text-dim);line-height:1.65;}
+.analysis ul{margin:0 0 10px;padding-left:20px;}
+.analysis li{font-size:13.5px;color:var(--text-dim);line-height:1.65;margin-bottom:6px;}
+.analysis strong{color:var(--text);}
+
+/* ---------- Reused components from earlier question-type builds ---------- */
+.table-wrap{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:10px;overflow-x:auto;}
+table.pbq{width:100%;border-collapse:collapse;min-width:760px;}
+table.pbq th{text-align:left;font-weight:650;font-size:.82rem;color:var(--text-dim);padding:8px 14px;border-bottom:1px solid var(--border-soft);border-top:1px solid var(--border-soft);font-family:'Space Grotesk',sans-serif;}
+table.pbq td{padding:10px 14px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
+table.pbq tr:last-child td{border-bottom:0;}
+td.payload code{display:block;font:13px/1.45 'IBM Plex Mono',monospace;background:var(--panel-3);padding:7px 9px;border-radius:4px;word-break:break-all;color:var(--text);}
+.cell-select{width:100%;font:inherit;font-size:.85rem;padding:7px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:'IBM Plex Mono',monospace;cursor:pointer;}
+.cell-select.correct{border-color:var(--green);background:var(--badge-good-bg);}
+.cell-select.wrong{border-color:var(--red);background:var(--badge-bad-bg);}
+.row-fb{font-size:.78rem;margin-top:4px;}
+.row-fb.good{color:var(--green);}
+.row-fb.bad{color:var(--red);}
+
+.sim{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:8px;overflow:hidden;}
+.urlbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border-soft);background:var(--panel-3);}
+.urlbar .nav-dots{color:var(--text-faint);letter-spacing:4px;}
+.urlbar .url{flex:1;background:var(--panel);border:1px solid var(--border-soft);border-radius:999px;padding:4px 14px;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'IBM Plex Mono',monospace;}
+.viewport{padding:16px;min-height:340px;}
+.login-mock{background:#00a9c6;border-radius:6px;padding:26px 16px 28px;text-align:center;color:#fff;}
+.login-mock h2{margin:0 0 16px;font-size:1.4rem;}
+.login-mock .field{width:min(300px,90%);margin:0 auto 10px;padding:12px 14px;background:#2f3bc4;text-align:left;color:#fff;border-radius:3px;}
+.login-mock .go{width:min(300px,90%);margin:16px auto 0;padding:12px;background:#ffd04a;color:#111;font-weight:600;border-radius:3px;}
+.sim-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px 14px;border-top:1px solid var(--border-soft);}
+.sim-actions button{font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:10px 6px;border-radius:5px;background:var(--panel);border:1px solid var(--border);cursor:pointer;color:var(--text-dim);}
+.sim-actions button.active{border-color:var(--cyan);box-shadow:inset 0 0 0 2px var(--cyan);color:var(--cyan);}
+@media(max-width:560px){.sim-actions{grid-template-columns:repeat(2,1fr);}}
+.cert{max-width:480px;margin:0 auto;border:2px solid #4aa8e8;border-radius:4px;background:#fff;color:#111;}
+.cert .title{background:#62bdf6;padding:8px 12px;font-size:1.05rem;text-align:center;}
+.cert .tabs{display:flex;gap:2px;padding:8px 12px 0;background:#e9f4fc;font-size:.82rem;}
+.cert .tabs span{padding:4px 10px;border:1px solid #bbb;border-bottom:0;background:#ddd;}
+.cert .tabs span.on{background:#fff;}
+.cert .inner{padding:14px 18px;}
+.cert h3{margin:0 0 8px;font-size:.95rem;border-bottom:1px solid #333;padding-bottom:8px;}
+.cert dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;margin:16px 0 8px;}
+.cert dt{font-weight:700;}
+.cert dd{margin:0;}
+.cert .btns{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 12px;}
+.cert .btns span{border:1px solid #888;background:#eee;padding:3px 10px;font-size:.82rem;}
+pre.src{margin:0;font:12.5px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap;word-break:break-word;background:var(--panel-3);padding:14px;border-radius:6px;overflow-x:auto;}
+.ln{display:block;}
+.ln b{display:inline-block;width:2.2em;color:var(--text-faint);font-weight:400;user-select:none;}
+.ck-wrap{overflow-x:auto;}
+table.ck{border-collapse:collapse;width:100%;min-width:700px;font-size:.8rem;}
+table.ck th,table.ck td{border:1px solid var(--border-soft);padding:4px 8px;text-align:left;vertical-align:top;word-break:break-all;}
+table.ck th{background:var(--panel-3);}
+table.ck td.cb{text-align:center;white-space:nowrap;}
+.dnd{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:700px){.dnd{grid-template-columns:1fr;}}
+.opt{background:#f58220;color:#fff;padding:12px 14px;margin-bottom:8px;border-radius:3px;cursor:grab;font-weight:600;user-select:none;font-size:.88rem;}
+.opt:active{cursor:grabbing;}
+.slot-label{font-weight:650;color:var(--cyan);margin:10px 0 4px;font-size:.85rem;}
+.slot{min-height:52px;border:2px dashed #f58220;border-radius:3px;display:flex;align-items:center;justify-content:center;padding:4px;background:var(--panel);}
+.slot.over{background:var(--panel-2);}
+.slot .q{font-size:1.5rem;color:#f58220;font-weight:700;}
+.slot .opt{margin:0;width:100%;}
+.slot.correct{border:2px solid var(--green);}
+.slot.wrong{border:2px solid var(--red);}
+.pool{min-height:56px;padding:4px;border-radius:4px;}
+.hint{color:var(--text-faint);font-size:.8rem;margin-top:6px;}
+
+.simgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;}
+@media(max-width:820px){.simgrid{grid-template-columns:minmax(0,1fr);}}
+.net{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:8px;padding:16px 12px;text-align:center;}
+.ws{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 20px 11px;border-radius:8px;background:#d9f5ee;color:#0b6b57;font-weight:700;letter-spacing:.03em;font-size:.82rem;}
+.down{color:#19b394;font-size:1.5rem;line-height:1.2;margin:4px 0;}
+.zones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2.2fr);gap:8px;align-items:stretch;}
+@media(max-width:560px){.zones{grid-template-columns:1fr;}.linkarrow{transform:rotate(90deg);}}
+.zone{display:flex;flex-direction:column;border:2px dashed var(--border);border-radius:8px;padding:10px 8px 12px;min-width:0;}
+.zone h4{margin:0 0 10px;font-size:.78rem;letter-spacing:.05em;text-align:center;white-space:nowrap;}
+.zone.cdn h4,.zone.cdn .node{color:#d98200;}
+.zone.prod h4,.zone.prod .node{color:#2b6fe0;}
+.zone .nodes{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;}
+.node .ico{height:52px;display:flex;align-items:center;justify-content:center;}
+.zone .arrow{color:#19b394;font-weight:700;}
+.linkarrow{align-self:center;color:#19b394;font-size:1.5rem;font-weight:700;}
+.node{background:var(--panel);border:2px solid currentColor;border-radius:8px;padding:10px 6px;min-width:110px;min-height:120px;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;}
+.node:hover{background:var(--panel-2);}
+.node.active{box-shadow:0 0 0 3px currentColor;}
+.node .nn{font-weight:700;font-size:.85rem;white-space:nowrap;}
+.node .nh{font-size:.65rem;opacity:.85;white-space:nowrap;}
+.nmap{margin-top:14px;border-radius:6px;overflow:hidden;border:1px solid var(--border-soft);}
+.nmap .nh2{background:#0d6efd;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.85rem;}
+.nmap .nh2 button{background:transparent;color:#fff;border:2px solid #fff;border-radius:4px;padding:0 8px;line-height:1.4;cursor:pointer;}
+.nmap pre{margin:0;background:#050a0f;color:#c9d6e0;padding:14px 16px;font:12.5px/1.6 'IBM Plex Mono',monospace;overflow-x:auto;white-space:pre;}
+.simright .term-tabs{border-radius:8px 8px 0 0;}
+
+.hotpanel{border-radius:8px;overflow:hidden;border:1px solid var(--border-soft);}
+.hotprompt{padding:10px 14px;font-size:.95rem;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;font-family:'Space Grotesk',sans-serif;font-weight:600;}
+.hotprompt .cnt{font-size:.78rem;color:var(--text-faint);white-space:nowrap;padding-top:3px;font-family:'IBM Plex Mono',monospace;font-weight:400;}
+.robots{padding:6px 4px 10px;}
+.rline{display:flex;align-items:center;gap:10px;padding:4px 8px;border:1px solid transparent;border-radius:4px;cursor:pointer;font:13px/1.5 'IBM Plex Mono',monospace;}
+.rline:hover{background:var(--panel-2);}
+.rline .rn{width:1.8em;text-align:right;color:var(--text-faint);flex:none;}
+.rline input{flex:none;}
+.rline.good{border-color:var(--green);background:var(--badge-good-bg);}
+.rline.bad{border-color:var(--red);background:var(--badge-bad-bg);}
+.rline.missed{border-color:var(--amber);background:#fdecd2;}
+.rline .rnote{margin-left:auto;font:11px system-ui,sans-serif;color:var(--amber);}
+
+.reconbox{border-radius:6px;overflow:hidden;border:1px solid var(--border-soft);}
+.reconbox .rh{background:#0d6efd;color:#fff;padding:10px 16px;font-weight:650;font-size:.9rem;}
+.reconbox pre{margin:0;background:#050a0f;color:#c9d6e0;font:12.5px/1.5 'IBM Plex Mono',monospace;padding:14px 16px;white-space:pre-wrap;word-break:break-word;overflow-x:auto;}
+.cmdlist{list-style:none;margin:0;padding:10px 16px;background:var(--panel);}
+.cmdlist li{font:12.5px/1.6 'IBM Plex Mono',monospace;padding:2px 0;color:var(--text-dim);}
+.cmdnote{font-size:.8rem;color:var(--text-faint);padding:8px 16px 12px;background:var(--panel);}
+
+/* ═════════ WGU BRAND RESTYLE (matches wguexams.github.io) ═════════ */
+:root{--cyan:#0070F0;--cyan-dim:#002855;--bg:#EEF6F9;--panel-3:#EEF6F9;}
+body{background:#ffffff;}
+
+/* landing */
+#landingScreen{min-height:100vh;background:linear-gradient(180deg,#001731 0%,#002855 45%,#001f44 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate;padding:0 1.25rem 2.5rem;}
+#landingScreen::before{content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 25%,transparent 75%);}
+#landingScreen::after{content:"";position:absolute;z-index:-1;width:1100px;height:700px;left:50%;top:-380px;transform:translateX(-50%);
+  background:radial-gradient(ellipse 30% 45% at 35% 50%,rgba(0,112,240,.55),transparent 100%),radial-gradient(ellipse 30% 45% at 65% 45%,rgba(70,177,239,.45),transparent 100%),radial-gradient(ellipse 28% 35% at 50% 75%,rgba(151,225,82,.2),transparent 100%);}
+.ls-hero{max-width:760px;margin:0 auto;padding:3.6rem 0 2.6rem;text-align:center;}
+.ls-brand{display:inline-flex;align-items:center;gap:10px;color:#cbd5e1;text-decoration:none;font:600 15px 'Space Grotesk',sans-serif;margin-bottom:26px;}
+.ls-brand:hover{color:#fff;}
+.ls-mark{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0070F0,#46B1EF);box-shadow:0 8px 24px rgba(0,112,240,.5);}
+.ls-mark svg{width:19px;height:19px;color:#fff;}
+.ls-pill{display:inline-flex;align-items:center;gap:8px;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.4px;color:#cfe9fb;background:rgba(70,177,239,.14);border:1px solid rgba(70,177,239,.4);padding:6px 13px;border-radius:99px;margin-bottom:20px;}
+.ls-dot{width:7px;height:7px;border-radius:50%;background:#97E152;animation:lsPing 2s infinite;}
+@keyframes lsPing{0%{box-shadow:0 0 0 0 rgba(151,225,82,.6);}70%{box-shadow:0 0 0 8px rgba(151,225,82,0);}100%{box-shadow:0 0 0 0 rgba(151,225,82,0);}}
+#landingScreen h1{font:700 clamp(36px,6.4vw,58px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-1.4px;margin:0 0 16px;}
+.ls-hl{background:linear-gradient(90deg,#46B1EF,#97E152 50%,#46B1EF);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lsShine 6s linear infinite;}
+@keyframes lsShine{to{background-position:200% center;}}
+.ls-sub{font-size:16.5px;line-height:1.6;color:#94a3b8;max-width:520px;margin:0 auto 28px;}
+.ls-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px;}
+.ls-stat{min-width:120px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 18px;}
+.ls-stat b{display:block;font:700 24px 'Space Grotesk',sans-serif;color:#fff;}
+.ls-stat span{font-size:12.5px;color:#94a3b8;}
+.ls-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.ls-begin{display:inline-flex;align-items:center;gap:10px;font:700 17px 'Space Grotesk',sans-serif;padding:16px 34px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:#0070F0;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 12px 32px rgba(0,112,240,.55);transition:transform .15s,box-shadow .15s,background .15s;}
+.ls-begin:hover{transform:translateY(-2px);background:#1a80f5;box-shadow:0 16px 38px rgba(0,112,240,.65);}
+.ls-ghost{display:inline-flex;align-items:center;gap:8px;font:600 15.5px 'Space Grotesk',sans-serif;padding:16px 24px;border-radius:12px;color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:all .15s;}
+.ls-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+
+.ls-cards{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.ls-card{background:#fff;color:#12161c;border:1px solid #d6e6f2;border-radius:18px;padding:1.7rem 1.4rem 1.5rem;text-align:center;box-shadow:0 18px 40px rgba(0,10,30,.35);display:flex;flex-direction:column;}
+.ls-icon{width:52px;height:52px;border-radius:14px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#0070F0,#46B1EF);box-shadow:0 10px 26px rgba(0,112,240,.4);}
+.ls-icon svg{width:26px;height:26px;}
+.ls-kicker{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#4d8a1f;margin-bottom:6px;}
+.ls-card h3{font:700 20px 'Space Grotesk',sans-serif;color:#002855;margin:0 0 6px;}
+.ls-card p{font-size:14px;line-height:1.55;color:#48505c;margin:0 0 16px;}
+.ls-qr{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#EEF6F9;border:1px solid #cfe2ef;border-radius:12px;padding:8px 14px 8px 8px;margin-bottom:14px;font:11.5px/1.5 'IBM Plex Mono',monospace;color:#48505c;}
+.ls-qr svg{width:72px;height:72px;border:1px solid #d6e6f2;border-radius:6px;padding:3px;background:#fff;flex:none;}
+.ls-num{display:inline-block;margin-top:4px;font:600 13.5px 'IBM Plex Mono',monospace;color:#002855;text-decoration:none;}
+.ls-num:hover{color:#0070F0;}
+.ls-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15.5px 'Space Grotesk',sans-serif;padding:13px 20px;border-radius:11px;color:#fff;text-decoration:none;background:#0070F0;box-shadow:0 10px 26px rgba(0,112,240,.35);transition:transform .15s,background .15s;}
+.ls-btn:hover{transform:translateY(-2px);background:#1a80f5;}
+.ls-btn svg{width:18px;height:18px;}
+.ls-coffee{background:#FFDD00;color:#000;box-shadow:0 10px 26px rgba(255,221,0,.3);}
+.ls-coffee:hover{background:#ffe433;}
+.ls-mail{display:block;margin-top:12px;font:12px 'IBM Plex Mono',monospace;color:#0070F0;text-decoration:none;}
+.ls-mail:hover{text-decoration:underline;}
+.ls-foot{text-align:center;font-size:12px;color:#7d9ab8;margin:2.2rem 0 0;}
+@media(max-width:720px){.ls-cards{grid-template-columns:1fr;}.ls-qr{display:none;}.ls-hero{padding-top:2.6rem;}}
+
+/* exam chrome in WGU blues */
+.examtop{background:linear-gradient(180deg,#002855,#001f44);}
+.examflagbar{background:#0070F0;}
+.examflagbtn{color:#fff;}
+.examflagbtn.flagged{background:#fff;color:#b5390b;}
+#examBottom{background:linear-gradient(180deg,#001f44,#002855);}
+.doc-btn,.qread-bar{background:linear-gradient(180deg,#0070F0,#005fd0);}
+.btn-primary{background:#0070F0;}
+.analysis h3{color:#0070F0;}
+.pm-mail{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:600 13.5px 'IBM Plex Mono',monospace;color:#002855;text-decoration:none;padding:8px 14px;border-radius:9px;background:#EEF6F9;border:1px solid #cfe2ef;transition:background .15s,color .15s;align-self:center;}
+.pm-mail:hover{background:#dcebfd;color:#0070F0;}
+.pm-mail svg{width:17px;height:17px;color:#0070F0;flex:none;}
+.ls-cards{grid-template-columns:1fr;max-width:440px;}
+.ls-card .ls-btn{margin-top:0;}
+.ls-card .ls-btn + .ls-btn{margin-top:10px;}
+.ls-card .ls-qr + .ls-btn{margin-top:auto;}
+.mcq-stem{font-size:16px;line-height:1.7;color:var(--text);margin:0 0 18px;max-width:900px;font-weight:500;}
+.mcq-stem code,.mcq-text code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:var(--panel-2);border:1px solid var(--border-soft);padding:1px 6px;border-radius:4px;}
+.mcq-list{border:1px solid var(--border-soft);max-width:900px;}
+.mcq-list .chk{font-size:14px;line-height:1.5;align-items:flex-start;}
+.mcq-list .chk input{margin-top:2px;}
+.mcq-letter{flex:none;width:24px;height:24px;border-radius:6px;background:#dcebfd;color:#002855;font:700 12.5px 'Space Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;}
+.mcq-text{flex:1;min-width:0;}
+.mcq-list .chk.mcq-right{background:#e8f8ee;}
+.mcq-list .chk.mcq-wrong{background:#fdecec;}
+.section.mcq .analysis p{max-width:900px;}
+.sev-chip.chip-mcq{background:#dcebfd;color:#002855;border-color:#9fcdf2;}
+/* modes */
+.ls-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto 16px;}
+.ls-mode{display:flex;gap:14px;align-items:flex-start;text-align:left;cursor:pointer;padding:18px 18px;border-radius:14px;color:#fff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);font-family:'Inter',sans-serif;transition:transform .15s,background .15s,border-color .15s;}
+.ls-mode:hover{transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(70,177,239,.6);}
+.ls-mode-exam{background:#0070F0;border-color:#0070F0;box-shadow:0 12px 32px rgba(0,112,240,.5);}
+.ls-mode-exam:hover{background:#1a80f5;border-color:#1a80f5;}
+.ls-mode-ico{flex:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);}
+.ls-mode-ico svg{width:21px;height:21px;}
+.ls-mode-txt b{display:block;font:700 17px 'Space Grotesk',sans-serif;margin-bottom:4px;}
+.ls-mode-txt span{font-size:13px;line-height:1.45;color:#d6e4f5;}
+@media(max-width:640px){.ls-modes{grid-template-columns:1fr;}}
+
+/* exam mode: never reveal */
+body.exam-mode .actions, body.exam-mode .analysis{display:none !important;}
+#finishBtn{display:none;}
+body.exam-mode #finishBtn.on-last{display:flex;background:#97E152;color:#001731;border-color:#97E152;}
+body.exam-mode #finishBtn:hover{background:#a9ea6c;}
+body.practice-mode #examTimerText{font-weight:600;}
+
+/* results */
+#resultsScreen{display:none;min-height:100vh;background:linear-gradient(180deg,#001731 0%,#002855 45%,#001f44 100%);color:#fff;padding:0 1.25rem 3rem;}
+.rs-inner{max-width:760px;margin:0 auto;padding:4rem 0 0;text-align:center;}
+#resultsScreen h1{font:700 clamp(30px,5vw,44px) 'Space Grotesk',sans-serif;margin:0 0 18px;}
+.rs-score{display:inline-flex;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 30px;margin-bottom:14px;}
+.rs-score b{font:700 56px 'Space Grotesk',sans-serif;line-height:1;}
+.rs-score span{font:700 14px 'IBM Plex Mono',monospace;letter-spacing:1px;padding:6px 12px;border-radius:8px;}
+.rs-score span.pass{background:#97E152;color:#001731;}
+.rs-score span.fail{background:#fde2e2;color:#8a1f24;}
+.rs-sub{color:#94a3b8;font-size:14px;margin:0 0 26px;}
+.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:18px;}
+.rs-dom{background:#fff;color:#12161c;border-radius:12px;padding:14px 16px;}
+.rs-dom-top{display:flex;justify-content:space-between;gap:10px;font:600 14px 'Space Grotesk',sans-serif;color:#002855;margin-bottom:8px;}
+.rs-bar{height:8px;border-radius:99px;background:#EEF6F9;overflow:hidden;margin-bottom:6px;}
+.rs-bar i{display:block;height:100%;background:linear-gradient(90deg,#0070F0,#46B1EF);border-radius:99px;}
+.rs-dom small{color:#48505c;font-size:12px;}
+.rs-note{color:#a9d8f6;font-size:13px;margin:0 0 20px;}
+.rs-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.rs-btns .ls-begin,.rs-btns .ls-ghost{font-size:15px;padding:13px 22px;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+@media(max-width:640px){.rs-grid{grid-template-columns:1fr;}}
+
+/* confirm modal */
+.cm-overlay{position:fixed;inset:0;background:rgba(0,10,30,.6);display:none;align-items:center;justify-content:center;z-index:500;padding:20px;}
+.cm-overlay.show{display:flex;}
+.cm-box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.35);}
+.cm-box h3{margin:0 0 8px;font:700 19px 'Space Grotesk',sans-serif;color:#002855;}
+.cm-box p{margin:0 0 18px;color:#48505c;font-size:14px;line-height:1.55;}
+.cm-btns{display:flex;justify-content:flex-end;gap:10px;}
+.ls-cta .ls-ghost{width:100%;max-width:640px;justify-content:center;font-size:18px;padding:18px 28px;border-radius:14px;gap:10px;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);}
+.ls-cta .ls-ghost svg{width:20px;height:20px;}
+.ls-cta .ls-ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(70,177,239,.7);}
+</style>
+<style id="dark-reader-style" type="text/css">@media screen {
+
+}</style><style>
+/* GET IN TOUCH — two-card contact */
+.ls-cards{grid-template-columns:1fr 1fr !important;max-width:820px !important;}
+.ls-card .ls-qr,.ls-card .ls-email{margin-top:auto !important;min-height:92px;box-sizing:border-box;}
+.ls-card .ls-btn{margin-top:14px !important;}
+.ls-card-gold .ls-icon{background:linear-gradient(135deg,#E8C14A,#B8860B) !important;box-shadow:0 10px 26px rgba(184,134,11,.4) !important;}
+.ls-card-gold .ls-kicker{color:#B8860B !important;}
+.ls-card-gold h3{color:#B8860B !important;}
+.ls-card-gold .ls-btn{background:linear-gradient(135deg,#C9961A 0%,#9c6f08 100%) !important;box-shadow:0 10px 26px rgba(184,134,11,.4) !important;}
+.ls-card-gold .ls-btn:hover{background:linear-gradient(135deg,#d8a62a 0%,#b07d0a 100%) !important;}
+.ls-kicker-blue{color:#0070F0 !important;}
+.ls-email{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#EEF6F9;border:1px solid #cfe2ef;border-radius:12px;padding:8px 8px 8px 16px;}
+.ls-email-text{font:500 14px 'IBM Plex Mono',monospace;color:#002855;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ls-copy{display:inline-flex;align-items:center;gap:6px;flex:none;font:600 13px 'Space Grotesk',sans-serif;color:#002855;background:#fff;border:1px solid #cfe2ef;border-radius:8px;padding:7px 11px;cursor:pointer;transition:background .15s;}
+.ls-copy:hover{background:#dcebfd;}
+.ls-copy svg{width:14px;height:14px;}
+.ls-coffee{display:flex;align-items:center;justify-content:center;gap:10px;max-width:820px;margin:16px auto 0;padding:13px 22px;border-radius:12px;background:#FFDD00;color:#0D0C0C;font:700 15px 'Space Grotesk',sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(255,221,0,.28);transition:transform .15s,box-shadow .15s;}
+.ls-coffee:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,221,0,.45);}
+@media(max-width:720px){.ls-cards{grid-template-columns:1fr !important;}.ls-card .ls-qr{display:none;}}
+</style>
+</head>
+<body>
+
+<div id="landingScreen">
+  <div class="ls-hero">
+    <a class="ls-brand" href="https://wguexams.github.io/">
+      <span class="ls-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      WGU Exams
+    </a>
+    <div><span class="ls-pill"><span class="ls-dot"></span>NETWORK+ · N10-009</span></div>
+    <h1>Network+ N10-009 <span class="ls-hl">Practice Exam</span></h1>
+    <p class="ls-sub">Hands-on performance-based questions built around the N10-009 objectives, covering routing, switchport and VLAN setup, network device placement, and network monitoring. More questions are on the way.</p>
+
+    <div class="ls-stats">
+      <div class="ls-stat"><b id="pbqCount">4</b><span>PBQs</span></div>
+      <div class="ls-stat" id="mcqStat"><b id="mcqCount">0</b><span>multiple choice</span></div>
+      <div class="ls-stat"><b>90</b><span>minute timer</span></div>
+      <div class="ls-stat"><b>Free</b><span>no sign-up</span></div>
+    </div>
+
+    <div class="ls-modes">
+      <button class="ls-mode" id="practiceBtn" type="button">
+        <span class="ls-mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span>
+        <span class="ls-mode-txt"><b>Practice mode</b><span>Check each answer and read the explanation as you go. No timer.</span></span>
+      </button>
+      <button class="ls-mode ls-mode-exam" id="beginBtn" type="button">
+        <span class="ls-mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+        <span class="ls-mode-txt"><b>Exam mode</b><span>90-minute timer, shuffled questions, no answers shown. Score at the end.</span></span>
+      </button>
+    </div>
+
+    <div class="ls-cta">
+      <a class="ls-ghost" href="https://wguexams.github.io/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg>
+        All courses
+      </a>
+    </div>
+  </div>
+
+  <div class="ls-cards">
+    <div class="ls-card ls-card-gold">
+      <div class="ls-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></div>
+      <span class="ls-kicker">★ PREMIUM SUPPORT</span>
+      <h3>Need more help passing?</h3>
+      <p>I can help you pass your exam in one day.</p>
+      <div class="ls-qr"><svg viewBox="0 0 27 27" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="WhatsApp QR code"><rect width="27" height="27" fill="#fff"/><path fill="#000" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM10,1H11V2H10zM11,1H12V2H11zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM17,1H18V2H17zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM13,2H14V3H13zM15,2H16V3H15zM19,2H20V3H19zM25,2H26V3H25zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM10,3H11V4H10zM11,3H12V4H11zM12,3H13V4H12zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM19,3H20V4H19zM21,3H22V4H21zM22,3H23V4H22zM23,3H24V4H23zM25,3H26V4H25zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM19,4H20V5H19zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM25,4H26V5H25zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM12,5H13V6H12zM15,5H16V6H15zM19,5H20V6H19zM21,5H22V6H21zM22,5H23V6H22zM23,5H24V6H23zM25,5H26V6H25zM1,6H2V7H1zM7,6H8V7H7zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM25,6H26V7H25zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM20,7H21V8H20zM21,7H22V8H21zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM9,8H10V9H9zM11,8H12V9H11zM12,8H13V9H12zM13,8H14V9H13zM1,9H2V10H1zM7,9H8V10H7zM9,9H10V10H9zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM1,10H2V11H1zM4,10H5V11H4zM5,10H6V11H5zM9,10H10V11H9zM12,10H13V11H12zM16,10H17V11H16zM17,10H18V11H17zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM7,11H8V12H7zM9,11H10V12H9zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM2,12H3V13H2zM4,12H5V13H4zM6,12H7V13H6zM18,12H19V13H18zM19,12H20V13H19zM20,12H21V13H20zM22,12H23V13H22zM25,12H26V13H25zM2,13H3V14H2zM3,13H4V14H3zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM15,13H16V14H15zM16,13H17V14H16zM18,13H19V14H18zM19,13H20V14H19zM25,13H26V14H25zM1,14H2V15H1zM2,14H3V15H2zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM10,14H11V15H10zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM20,14H21V15H20zM24,14H25V15H24zM1,15H2V16H1zM4,15H5V16H4zM7,15H8V16H7zM8,15H9V16H8zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM25,15H26V16H25zM1,16H2V17H1zM3,16H4V17H3zM5,16H6V17H5zM8,16H9V17H8zM10,16H11V17H10zM12,16H13V17H12zM16,16H17V17H16zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM1,17H2V18H1zM3,17H4V18H3zM4,17H5V18H4zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM8,17H9V18H8zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM21,17H22V18H21zM23,17H24V18H23zM9,18H10V19H9zM10,18H11V19H10zM13,18H14V19H13zM15,18H16V19H15zM17,18H18V19H17zM21,18H22V19H21zM1,19H2V20H1zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM10,19H11V20H10zM12,19H13V20H12zM17,19H18V20H17zM19,19H20V20H19zM21,19H22V20H21zM25,19H26V20H25zM1,20H2V21H1zM7,20H8V21H7zM10,20H11V21H10zM13,20H14V21H13zM17,20H18V21H17zM21,20H22V21H21zM24,20H25V21H24zM25,20H26V21H25zM1,21H2V22H1zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM10,21H11V22H10zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM23,21H24V22H23zM1,22H2V23H1zM3,22H4V23H3zM4,22H5V23H4zM5,22H6V23H5zM7,22H8V23H7zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM16,22H17V23H16zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM24,22H25V23H24zM25,22H26V23H25zM1,23H2V24H1zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM7,23H8V24H7zM14,23H15V24H14zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM1,24H2V25H1zM7,24H8V25H7zM10,24H11V25H10zM15,24H16V25H15zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM1,25H2V26H1zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM7,25H8V26H7zM9,25H10V26H9zM10,25H11V26H10zM12,25H13V26H12zM15,25H16V26H15zM17,25H18V26H17zM19,25H20V26H19zM22,25H23V26H22zM25,25H26V26H25z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><span>Scan to chat on WhatsApp<br><a class="ls-num" href="https://wa.me/19454096351" target="_blank" rel="noopener">+1 (945) 409-6351</a></span></div>
+      <a class="ls-btn" id="waBtn" href="https://wa.me/19454096351" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Get premium support</a>
+    </div>
+    <div class="ls-card">
+      <div class="ls-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+      <span class="ls-kicker ls-kicker-blue">REQUEST AN EXAM</span>
+      <h3>Don't see your course?</h3>
+      <p>Tell me which WGU exam you're working on and I'll build a simulation for it next.</p>
+      <div class="ls-email"><span class="ls-email-text">alexbestwgu@gmail.com</span><button type="button" class="ls-copy" onclick="if(navigator.clipboard)navigator.clipboard.writeText('alexbestwgu@gmail.com');var l=this.querySelector('.ls-copy-label');l.textContent='Copied!';var b=this;setTimeout(function(){l.textContent='Copy';},1500);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg><span class="ls-copy-label">Copy</span></button></div>
+      <a class="ls-btn" id="pmMail" href="mailto:alexbestwgu@gmail.com?subject=WGU%20Exams%20-%20Exam%20Request%20%2F%20Recommendation">Send me an email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <a class="ls-coffee" id="coffeeBtn" href="https://buymeacoffee.com/playmaker777" target="_blank" rel="noopener"><span style="font-size:17px">☕</span> Buy me a coffee</a>
+
+  <p class="ls-foot">Independent study resource. Not affiliated with or endorsed by Western Governors University or CompTIA.</p>
+</div>
+
+<div id="examChrome">
+  <div class="examtop">
+    <button class="examtop-left" id="homeBtn" type="button">WGUEXAMS — Network+ N10-009 Practice Exam</button>
+    <div class="examtop-right">
+      <div class="examtop-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+        <span id="examTimerText">Time Remaining 1:30:00</span>
+      </div>
+      <div class="examtop-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg>
+        <span id="examCounterText">1 of 6</span>
+      </div>
+    </div>
+  </div>
+  <div class="examflagbar">
+    <button class="examflagbtn" id="examFlagBtn" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"></path></svg>
+      Flag for Review
+    </button>
+  </div>
+</div>
+
+<div id="examScroll">
+  <div class="wrap">
+
+    <div class="brief">
+      <h1 id="briefTitle">Question title <span class="sev-chip" id="sevChip">KIND</span></h1>
+      <div class="doc-btns">
+        <button class="doc-btn qread-btn" id="qreadBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"></path></svg>
+          Read Question
+        </button>
+      </div>
+    </div>
+
+    <div class="qread-overlay" id="qreadOverlay">
+      <div class="qread-modal">
+        <div class="qread-bar">
+          <span class="title"><span class="dot"></span>Question</span>
+          <button class="qx-close" id="qreadClose" type="button">✕</button>
+        </div>
+        <div class="qread-body" id="qreadBody"></div>
+      </div>
+    </div>
+
+    <div id="stage"></div>
+
+  </div>
+</div>
+
+<div id="resultsScreen">
+  <div class="rs-inner">
+    <span class="ls-pill"><span class="ls-dot"></span>EXAM COMPLETE</span>
+    <h1 id="rsTitle">Your score</h1>
+    <div class="rs-score"><b id="rsPct">0%</b><span id="rsVerdict">-</span></div>
+    <p class="rs-sub" id="rsSub"></p>
+    <div class="rs-grid" id="rsDomains"></div>
+    <p class="rs-note">Exam mode doesn't reveal answers. To see explanations, study the same questions in Practice mode.</p>
+    <div class="rs-btns">
+      <button class="ls-begin" id="retakeBtn" type="button">Retake exam (new order)</button>
+      <button class="ls-ghost" id="toPracticeBtn" type="button">Practice mode</button>
+      <button class="ls-ghost" id="rsHomeBtn" type="button">Back to start</button>
+    </div>
+  </div>
+</div>
+
+<div class="cm-overlay" id="cmOverlay">
+  <div class="cm-box">
+    <h3 id="cmTitle">Finish exam?</h3>
+    <p id="cmText"></p>
+    <div class="cm-btns">
+      <button class="btn btn-ghost" id="cmCancel" type="button">Keep working</button>
+      <button class="btn btn-primary" id="cmOk" type="button">Finish exam</button>
+    </div>
+  </div>
+</div>
+
+<div id="examBottom">
+  <button class="prevnext-btn" id="menuBtn" type="button" style="margin-right:auto;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"></path></svg>
+    Menu
+  </button>
+  <button class="prevnext-btn" id="prevBtn" type="button">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"></path></svg>
+    Previous
+  </button>
+  <button class="prevnext-btn finish-btn" id="finishBtn" type="button">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"></path></svg>
+    Finish Exam
+  </button>
+  <button class="prevnext-btn" id="nextBtn" type="button">
+    Next
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
+  </button>
+</div>
+
+
+<script>
+/* ============================================================
+   PenTest+ PBQs — original content (PT0-003 skills)
+   Recognition / analysis / remediation style (no attack playbooks)
+============================================================ */
+const VULN = [
+  "OS command injection", "Reflected XSS", "Stored XSS", "SQL injection (boolean-based blind)",
+  "SQL injection (UNION-based)", "Path traversal", "Server-side request forgery (SSRF)",
+  "XML external entity (XXE)", "Server-side template injection (SSTI)", "LDAP injection"
+];
+const REMED = [
+  "Parameterized queries / prepared statements",
+  "Context-aware output encoding and a Content Security Policy",
+  "Avoid shell calls; use safe APIs with allow-listed arguments",
+  "Canonicalize paths and allow-list permitted file names",
+  "Allow-list outbound destinations; block internal and metadata addresses",
+  "Disable DTDs and external entity resolution in the XML parser",
+  "Never render user input as template code; use logic-less templates",
+  "Escape LDAP filter special characters ( * ( ) \\ NUL )"
+];
+
+let questions = [
+{ type:"embed", id:"route", kind:"Performance-based", domain:"Network Troubleshooting", title:"Routing validation — File Server 2", height:840, max:9,
+    scenario:["<b>Performance-based question.<\/b> Users are unable to access files on their department share located on File Server 2. The network administrator has been tasked with validating routing between the networks hosting Workstation A and File Server 2.", "<b>Instructions:<\/b> Click on each router to review output, identify any issues, and configure the appropriate solution. If at any time you would like to bring back the initial state of the simulation, please click the <b>Reset All<\/b> button."],
+    html: "<!DOCTYPE html>\n<html lang=\"en\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Routing Validation \u2014 PBQ<\/title>\n<style>\n*{box-sizing:border-box}\nbody{margin:0;background:#eef1f4;color:#1c2430;font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif;padding:16px}\n.wrap{max-width:1040px;margin:0 auto}\n.app{position:relative;background:#fff;border:1px solid #c7ced6;border-radius:12px;overflow:hidden;min-height:620px;display:flex;align-items:center}\n.scroll{overflow-x:auto;width:100%}\n.net{position:relative;min-width:700px;aspect-ratio:828/497}\n.net>svg{position:absolute;inset:0;width:100%;height:100%}\n.rtr{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;padding:0}\n.rtr:hover,.rtr:focus-visible{background:rgba(0,117,255,.1);outline:2px solid #0075ff}\n.modal{position:absolute;inset:0;background:rgba(20,35,55,.45);display:none;justify-content:center;align-items:center;padding:12px;z-index:5}\n.modal.show{display:flex}\n.win{display:flex;flex-direction:column;width:100%;max-width:640px;height:590px;background:#fff;border:1.5px solid #0a6fe0;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}\n.win-h{display:flex;justify-content:space-between;align-items:center;background:#0075ff;color:#fff;font-weight:700;padding:10px 18px;font-size:16px}\n.win-h button{background:none;border:2px solid #fff;border-radius:5px;color:#fff;width:26px;height:26px;line-height:1;font-size:13px;cursor:pointer;padding:0}\n.tabs{display:flex;gap:2px;padding:10px 10px 0}\n.tabs button{border:0;background:#eef0f6;color:#7d86a8;font:15px Georgia,\"Times New Roman\",serif;padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer}\n.tabs button[aria-selected=true]{background:#dcdee4;color:#2f6fe0}\n.pane{flex:1;min-height:0;margin:0 10px 10px;display:none}\n.pane.show{display:block}\n.term{height:100%;margin:0;overflow:auto;background:#000;color:#eee;padding:16px 12px;font:12px/1.55 Consolas,\"Cascadia Mono\",Menlo,\"DejaVu Sans Mono\",monospace}\n.cfg{height:100%;overflow:auto;font:15px Georgia,\"Times New Roman\",serif;color:#222}\n.cfg-in{background:#dcdee4;padding:16px 12px 18px}\n.found{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}\n.yn{display:flex;gap:18px;flex:1;min-width:150px;background:#ffbf00;border-radius:5px;padding:8px 12px}\n.yn label{display:flex;align-items:center;gap:6px;cursor:pointer}\nfieldset{border:1px solid #bfc3cc;border-radius:5px;margin:0;padding:6px 10px 14px}\nlegend{font-weight:700;padding:0 10px}\n.row{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}\n.row input,.row select{width:100%;height:34px;border:1px solid #b9c6da;border-radius:5px;background:#fff;color:#111;padding:0 10px;font:14px Tahoma,\"Segoe UI\",sans-serif}\n.good{outline:3px solid #17a34a}\n.bad{outline:3px solid #dc2626}\n.win-f{display:flex;align-items:center;gap:10px;padding:12px;background:#f6f7f9;border-top:1px solid #ddd}\n.win-f button{border:0;border-radius:5px;color:#fff;font:15px Tahoma,\"Segoe UI\",sans-serif;padding:8px 20px;cursor:pointer}\n.b-def{background:#7f8894}.b-save{background:#1e8e3e;margin-left:auto}.b-close{background:#6c757d}\n.note{font-size:13px;color:#116b39;font-weight:700}\n.note.warn{color:#8a5a00}\n.hint{margin:8px 2px 0;color:#5b6673;font-size:12.5px}\n.actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}\n.btn{border:1.5px solid #000;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}\n.btn.primary{background:#0070f0;color:#fff;border-color:#0a4ea8}\n.btn.ghost{background:#fff;color:#2a333d}\n.pill{margin-left:auto;font-weight:800;padding:8px 14px;border-radius:999px;background:#eef2f7;border:1px solid #c7ced6}\n.pill.pass{background:#e9f7ef;color:#116b39;border-color:#9bdcb6}\n.pill.part{background:#fff6e6;color:#8a5a00;border-color:#f0d49a}\n.fbk{margin-top:10px;padding:11px 14px;border-radius:10px;display:none;font-size:13.5px}\n.fbk.show{display:block}\n.fbk.pass{background:#e9f7ef;border:1px solid #9bdcb6;color:#14603a}\n.fbk.part{background:#fff6e6;border:1px solid #f0d49a;color:#7a4e00}\n@media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}.win-f{flex-wrap:wrap;gap:8px;padding:10px 8px}.win-f button{padding:8px 10px;font-size:13px}.note{order:-1;width:100%;font-size:12px;min-height:18px}}\n\n.key{display:none;margin-top:10px;background:#fff;border:2px solid #0070f0;border-radius:10px;padding:12px 14px;font-size:13.5px;overflow-x:auto}\n.key.show{display:block}\n.key h2{margin:0 0 8px;font-size:15px;color:#0a4ea8}\n.key table{width:100%;border-collapse:collapse;font:13px/1.4 inherit;font-family:inherit}\n.key th,.key td{border:1px solid #c7ced6;padding:6px 8px;text-align:left;white-space:normal;color:#1c2430}\n.key th{background:#e8f1fd}\n.key p{margin:9px 0 0}\n@media(max-width:560px){.key table,.key tbody,.key tr,.key td{display:block;width:100%}.key tr:first-child{display:none}.key tr{border:1px solid #c7ced6;border-radius:6px;overflow:hidden;margin-bottom:8px}.key td{border:0;padding:4px 8px}.key td:first-child{background:#e8f1fd;font-weight:700}.key td:before{content:attr(data-l) \": \";font-weight:700}}\n<\/style><\/head>\n<body>\n<div class=\"wrap\">\n  <div class=\"app\">\n    <div class=\"scroll\"><div class=\"net\" id=\"net\"><svg id=\"art\" viewBox=\"0 0 828 497\" role=\"img\" aria-label=\"Network diagram of Site A and Site B joined by Router A, Router C and Router B\"><\/svg><\/div><\/div>\n    <div class=\"modal\" id=\"modal\" role=\"dialog\" aria-labelledby=\"m-title\">\n      <div class=\"win\">\n        <div class=\"win-h\"><span id=\"m-title\"><\/span><button type=\"button\" id=\"m-x\" aria-label=\"Close\">&#10006;<\/button><\/div>\n        <div class=\"tabs\" role=\"tablist\">\n          <button type=\"button\" role=\"tab\" id=\"tab-table\">Routing Table<\/button>\n          <button type=\"button\" role=\"tab\" id=\"tab-cfg\">Routing Configuration<\/button>\n        <\/div>\n        <div class=\"pane\" id=\"p-table\"><pre class=\"term\" id=\"term\" tabindex=\"0\"><\/pre><\/div>\n        <div class=\"pane\" id=\"p-cfg\"><div class=\"cfg\"><div class=\"cfg-in\">\n          <div class=\"found\"><span>Was a problem found?:<\/span>\n            <span class=\"yn\" id=\"yn\"><label><input type=\"radio\" name=\"found\" value=\"yes\"> Yes<\/label><label><input type=\"radio\" name=\"found\" value=\"no\"> No<\/label><\/span>\n          <\/div>\n          <fieldset><legend>Install Static Route<\/legend>\n            <div class=\"row\"><label for=\"prefix\">Destination Prefix:<\/label><input id=\"prefix\" autocomplete=\"off\" spellcheck=\"false\" inputmode=\"decimal\"><\/div>\n            <div class=\"row\"><label for=\"mask\">Destination Prefix Mask:<\/label><input id=\"mask\" autocomplete=\"off\" spellcheck=\"false\" inputmode=\"decimal\"><\/div>\n            <div class=\"row\"><label for=\"iface\">Interface:<\/label><select id=\"iface\"><option value=\"\"><\/option><option>Gi1<\/option><option>Gi2<\/option><option>Gi3<\/option><option>Gi4<\/option><\/select><\/div>\n          <\/fieldset>\n        <\/div><\/div><\/div>\n        <div class=\"win-f\"><button type=\"button\" class=\"b-def\" id=\"m-def\">Reset to Default<\/button><span class=\"note\" id=\"m-note\" aria-live=\"polite\"><\/span><button type=\"button\" class=\"b-save\" id=\"m-save\">Save<\/button><button type=\"button\" class=\"b-close\" id=\"m-close\">Close<\/button><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n  <p class=\"hint\">Click a router to open it. Press <b>Save<\/b> to keep your changes; <b>Close<\/b> discards unsaved ones.<\/p>\n\n  <div class=\"actions\">\n    <button type=\"button\" class=\"btn primary\" id=\"btn-check\">Check answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-show\" aria-expanded=\"false\">Show answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-reset\">Reset All<\/button>\n    <span class=\"pill\" id=\"pill\">Not checked<\/span>\n  <\/div>\n  <div class=\"fbk\" id=\"fbk\"><\/div>\n  <div class=\"key\" id=\"key\"><h2>Answer key<\/h2><table><tr><th>Router<\/th><th>Problem found<\/th><th>Destination prefix<\/th><th>Mask<\/th><th>Interface<\/th><\/tr><tr><td data-l=\"Router\">A<\/td><td data-l=\"Problem found\">Yes<\/td><td data-l=\"Destination prefix\">10.0.5.0<\/td><td data-l=\"Mask\">255.255.255.0<\/td><td data-l=\"Interface\">Gi1<\/td><\/tr><tr><td data-l=\"Router\">B<\/td><td data-l=\"Problem found\">Yes<\/td><td data-l=\"Destination prefix\">10.0.1.0<\/td><td data-l=\"Mask\">255.255.255.0<\/td><td data-l=\"Interface\">Gi2<\/td><\/tr><tr><td data-l=\"Router\">C<\/td><td data-l=\"Problem found\">No<\/td><td data-l=\"Destination prefix\">Leave blank<\/td><td data-l=\"Mask\">Leave blank<\/td><td data-l=\"Interface\">Leave blank<\/td><\/tr><\/table><p><b>Why:<\/b> The longest prefix wins. Router A sends 10.0.5.x out Gi2 because of the connected 10.0.4.0/22, so a more specific route via Gi1 is needed to reach File Server 2. Router B sends 10.0.1.x out Gi3 because of 10.0.0.0/22, so it needs a route via Gi2 to reach Workstation A. Router C already has correct routes both ways.<\/p><\/div>\n<\/div>\n\n<script>\nvar PBQ_ID=\"route\";\nfunction pbqReport(s,m){try{parent.postMessage({type:\"pbq-score\",id:PBQ_ID,score:s,max:m},\"*\");}catch(e){}}\nfunction pbqHeight(){try{parent.postMessage({type:\"pbq-height\",id:PBQ_ID,h:document.body.scrollHeight},\"*\");}catch(e){}}\n\nvar CODES=[\"Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP\",\n\"       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area\",\n\"       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2\",\n\"       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP\",\n\"       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA\",\n\"       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2\",\n\"       ia - IS-IS inter area, * - candidate default, U - per-user static route\",\n\"       H - NHRP, G - NHRP registered, g - NHRP registration summary\",\n\"       o - ODR, P - periodic downloaded static route, l - LISP\",\n\"       a - application route\",\n\"       + - replicated route, % - next hop override, p - overrides from PfR\"].join(\"\\n\");\nfunction out(n,gw,rows){return \"Router-\"+n+\"# show ip route\\n\\n\"+CODES+\"\\n\\n\"+(gw?\"Gateway of last resort is 0.0.0.0 to network 0.0.0.0\\n\\nS*    0.0.0.0/0 is directly connected, GigabitEthernet\"+gw+\"\\n\":\"\\n\")+rows.join(\"\\n\");}\nfunction sub(a){return \"      \"+a;}\nfunction r(code,net,i){return code+\"        \"+net+\" is directly connected, GigabitEthernet\"+i;}\nvar TABLES={\nA:out(\"A\",3,[sub(\"10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks\"),r(\"C\",\"10.0.4.0/22\",2),r(\"L\",\"10.0.5.1/32\",1),r(\"C\",\"10.0.6.0/24\",2),r(\"L\",\"10.0.6.1/32\",2),sub(\"172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks\"),r(\"C\",\"172.16.27.0/30\",3),r(\"L\",\"172.16.27.1/32\",3)]),\nB:out(\"B\",1,[sub(\"10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks\"),r(\"C\",\"10.0.0.0/22\",3),r(\"L\",\"10.0.0.1/32\",3),sub(\"172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks\"),r(\"C\",\"172.16.27.4/30\",1),r(\"L\",\"172.16.27.5/32\",1)]),\nC:out(\"C\",0,[sub(\"10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks\"),\"S        10.0.0.0/22 [1/0] via GigabitEthernet1\",\"S        10.0.4.0/22 [1/0] via GigabitEthernet2\",sub(\"172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks\"),r(\"C\",\"172.16.27.0/30\",2),r(\"L\",\"172.16.27.2/32\",2),r(\"C\",\"172.16.27.4/30\",1),r(\"L\",\"172.16.27.6/32\",1)])\n};\nvar KEY={A:{found:\"yes\",prefix:\"10.0.5.0\",mask:\"255.255.255.0\",iface:\"Gi1\"},B:{found:\"yes\",prefix:\"10.0.1.0\",mask:\"255.255.255.0\",iface:\"Gi2\"},C:{found:\"no\"}};\nvar ROUTERS=[\"A\",\"B\",\"C\"],MAX=9;\nvar saved, current=null, checked=false;\n\nfunction $(id){return document.getElementById(id);}\nfunction blank(){return {found:\"\",prefix:\"\",mask:\"\",iface:\"\"};}\nfunction matches(f,v,k){\n  v=(v||\"\").trim();\n  if(f===\"mask\"){return v===k||v===\"/24\"||v===\"24\";}\n  return v===k;\n}\nfunction right(n){return Object.keys(KEY[n]).filter(function(f){return matches(f,saved[n][f],KEY[n][f]);}).length;}\nfunction total(){return ROUTERS.reduce(function(t,n){return t+right(n);},0);}\nfunction isSet(c){return !!(c.found||c.prefix.trim()||c.mask.trim()||c.iface);}\nfunction touched(){return ROUTERS.some(function(n){return isSet(saved[n]);});}\n\nfunction drawArt(){\n  function t(x,y,s,o){o=o||{};return '<text x=\"'+x+'\" y=\"'+y+'\" text-anchor=\"'+(o.a||\"middle\")+'\" font-size=\"'+(o.s||12)+'\" fill=\"'+(o.c||\"#6b6f76\")+'\"'+(o.b?' font-weight=\"700\"':'')+(o.r?' transform=\"rotate(-90 '+x+' '+y+')\"':'')+'>'+s+'<\/text>';}\n  function tower(x,y){return '<g fill=\"#fff\" stroke=\"#6b6f76\" stroke-width=\"2.4\"><rect x=\"'+(x-18)+'\" y=\"'+y+'\" width=\"36\" height=\"80\" rx=\"4\"/><path d=\"M'+(x-9)+' '+(y+14)+'h18M'+(x-9)+' '+(y+25)+'h18M'+(x-9)+' '+(y+36)+'h18\"/><circle cx=\"'+x+'\" cy=\"'+(y+63)+'\" r=\"7\"/><\/g>';}\n  function sw(x,y){return '<g fill=\"#fff\" stroke=\"#5f636a\" stroke-width=\"2\"><rect x=\"'+x+'\" y=\"'+y+'\" width=\"79\" height=\"17\" rx=\"3\"/><circle cx=\"'+(x+10)+'\" cy=\"'+(y+8.5)+'\" r=\"2.5\"/><\/g>';}\n  function air(x,y,c){return '<g fill=\"none\" stroke=\"'+c+'\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"2.5\" fill=\"'+c+'\"/><path d=\"M'+x+' '+(y-9)+'a9 9 0 019 9M'+x+' '+(y-17)+'a17 17 0 0117 17\"/><\/g>';}\n  var o='<rect x=\"0\" y=\"0\" width=\"404\" height=\"497\" fill=\"#dedee2\"/><g fill=\"#efeff1\" stroke=\"#5f636a\" stroke-width=\"1.6\"><rect x=\"176\" y=\"16\" width=\"218\" height=\"140\"/><rect x=\"28\" y=\"86\" width=\"106\" height=\"380\"/><\/g><g fill=\"#fff\" stroke=\"#5f636a\" stroke-width=\"1.6\"><rect x=\"710\" y=\"17\" width=\"104\" height=\"392\"/><rect x=\"359\" y=\"341\" width=\"319\" height=\"141\"/><\/g>';\n  o+='<g fill=\"none\" stroke=\"#2f86f6\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M235 147V183M336 147V183M203 196V183H336M204 248V290H249M351 288H406M513 288H569M301 326V399H254M109 147H125V400M109 277H125M111 400H161M501 70H616V146M734 69H639V146M628 203V243M628 331V355M425 355V346H628M536 346V355\"/><\/g>';\n  [[\"A\",301,278],[\"C\",460,278],[\"B\",628,276]].forEach(function(q){\n    var x=q[1],y=q[2];\n    o+=air(x-23,y-24,\"#1f7bf4\")+'<path d=\"M'+(x-23)+' '+(y-22)+'V'+y+'\" stroke=\"#1f7bf4\" stroke-width=\"2.4\"/><rect x=\"'+(x-40)+'\" y=\"'+y+'\" width=\"80\" height=\"22\" rx=\"4\" fill=\"#1f7bf4\"/><path d=\"M'+(x+4)+' '+(y+7)+'v8M'+(x+12)+' '+(y+7)+'v8M'+(x+20)+' '+(y+7)+'v8M'+(x+28)+' '+(y+7)+'v8\" stroke=\"#fff\" stroke-width=\"3\"/>';\n    o+=t(x+3,y+42,\"Router \"+q[0],{b:1,c:\"#3d7ff0\"});\n    if(saved[q[0]]&&isSet(saved[q[0]])){var ok=right(q[0])===Object.keys(KEY[q[0]]).length;o+='<circle cx=\"'+(x+40)+'\" cy=\"'+y+'\" r=\"9\" fill=\"'+(checked?(ok?\"#17a34a\":\"#dc2626\"):\"#1e8e3e\")+'\"/>'+t(x+40,y+4,checked&&!ok?\"\u2717\":\"\u2713\",{c:\"#fff\",b:1});}\n  });\n  o+=sw(170,203)+t(209,238,\"Switch A-1\")+sw(168,392)+t(207,425,\"Switch A-2\")+sw(588,153)+t(627,188,\"Switch B-1\");\n  o+=tower(231,38)+t(234,135,\"Workstation F\")+tower(336,38)+t(340,135,\"Workstation G\");\n  o+=tower(80,108)+t(80,205,\"DHCP Server\")+t(80,219,\"2\")+tower(78,238)+t(80,338,\"RADIUS 2\")+tower(81,359)+t(81,456,\"File Server 2\");\n  o+=tower(762,35)+t(762,128,\"Sales Team PC\")+t(762,141,\"1\")+tower(761,167)+air(761,164,\"#5f636a\")+t(761,265,\"Workstation A\")+tower(761,293)+air(761,286,\"#5f636a\")+t(761,390,\"Workstation B\");\n  o+=tower(424,360)+t(424,459,\"DHCP Server\")+t(424,473,\"1\")+tower(536,360)+t(536,459,\"File Server 1\")+tower(629,360)+t(629,459,\"RADIUS 1\");\n  o+='<path d=\"M483 62L473 90H493Z\" fill=\"#fff\" stroke=\"#5f636a\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#5f636a\" stroke-width=\"1.8\"><circle cx=\"483\" cy=\"54\" r=\"2.5\"/><path d=\"M476 47a10 10 0 000 14M490 47a10 10 0 010 14M470 42a17 17 0 000 24M496 42a17 17 0 010 24\"/><\/g>'+t(483,106,\"WAP 1\");\n  [[238,284,\"Gi2\"],[360,282,\"Gi3\"],[393,282,\"Gi2\"],[521,282,\"Gi1\"],[556,282,\"Gi1\"],[641,240,\"Gi2\"],[641,336,\"Gi3\"],[290,342,\"Gi1\"]].forEach(function(l){o+=t(l[0],l[1],l[2]);});\n  [[22,278,\"10.0.5.0/24\"],[171,76,\"10.0.6.0/24\"],[704,278,\"10.0.1.0/24\"],[354,402,\"10.0.0.0/24\"]].forEach(function(l){o+=t(l[0],l[1],l[2],{r:1,b:1,s:10.5});});\n  o+=t(70,33,\"SITE A\",{s:21,b:1,c:\"#17181b\"})+t(762,458,\"SITE B\",{s:21,b:1,c:\"#17181b\"});\n  $(\"art\").innerHTML='<g font-family=\"Arial,Helvetica,sans-serif\">'+o+'<\/g>';\n}\nfunction tab(which){\n  [\"table\",\"cfg\"].forEach(function(k){$(\"tab-\"+k).setAttribute(\"aria-selected\",k===which);$(\"p-\"+k).classList.toggle(\"show\",k===which);});\n}\nfunction fill(c){\n  Array.prototype.forEach.call(document.getElementsByName(\"found\"),function(x){x.checked=x.value===c.found;});\n  $(\"prefix\").value=c.prefix;$(\"mask\").value=c.mask;$(\"iface\").value=c.iface;\n}\nfunction read(){\n  var f=document.querySelector('input[name=\"found\"]:checked');\n  return {found:f?f.value:\"\",prefix:$(\"prefix\").value,mask:$(\"mask\").value,iface:$(\"iface\").value};\n}\nfunction marks(){\n  var els={found:$(\"yn\"),prefix:$(\"prefix\"),mask:$(\"mask\"),iface:$(\"iface\")};\n  Object.keys(els).forEach(function(f){\n    els[f].classList.remove(\"good\",\"bad\");\n    if(!checked||!current||!(f in KEY[current])){return;}\n    if(matches(f,saved[current][f],KEY[current][f])){els[f].classList.add(\"good\");}else{els[f].classList.add(\"bad\");}\n  });\n}\nfunction note(s,warn){$(\"m-note\").textContent=s;$(\"m-note\").className=\"note\"+(warn?\" warn\":\"\");}\nfunction open(n){\n  current=n;$(\"m-title\").textContent=\"Router \"+n;$(\"term\").textContent=TABLES[n];\n  fill(saved[n]);note(\"\");marks();tab(\"table\");$(\"modal\").classList.add(\"show\");$(\"term\").scrollTop=0;$(\"term\").scrollLeft=0;\n}\nfunction close(){$(\"modal\").classList.remove(\"show\");current=null;}\nfunction clearCheck(){checked=false;$(\"pill\").className=\"pill\";$(\"pill\").textContent=\"Not checked\";$(\"fbk\").className=\"fbk\";}\nfunction commit(){clearCheck();drawArt();marks();pbqReport(touched()?total():null,MAX);pbqHeight();}\n$(\"tab-table\").addEventListener(\"click\",function(){tab(\"table\");});\n$(\"tab-cfg\").addEventListener(\"click\",function(){tab(\"cfg\");});\n$(\"p-cfg\").addEventListener(\"input\",function(){note(\"Not saved\",true);[\"yn\",\"prefix\",\"mask\",\"iface\"].forEach(function(i){$(i).classList.remove(\"good\",\"bad\");});});\n$(\"m-save\").addEventListener(\"click\",function(){saved[current]=read();commit();note(\"Saved\");});\n$(\"m-def\").addEventListener(\"click\",function(){saved[current]=blank();fill(saved[current]);commit();note(\"Reset to default\");});\n$(\"m-close\").addEventListener(\"click\",close);$(\"m-x\").addEventListener(\"click\",close);\ndocument.addEventListener(\"keydown\",function(e){if(e.key===\"Escape\")close();});\n$(\"btn-check\").addEventListener(\"click\",function(){\n  checked=true;close();drawArt();\n  var score=total(),full=score===MAX;\n  $(\"pill\").className=\"pill\"+(full?\" pass\":(score>0?\" part\":\"\"));$(\"pill\").textContent=score+\" / \"+MAX;\n  $(\"fbk\").className=\"fbk show \"+(full?\"pass\":\"part\");\n  var per=ROUTERS.map(function(n){return \"Router \"+n+\": \"+right(n)+\"/\"+Object.keys(KEY[n]).length;}).join(\" &middot; \");\n  $(\"fbk\").innerHTML=full?\"<b>Correct.<\/b> <b>Router A<\/b> sends 10.0.5.x out Gi2 because of the connected <b>10.0.4.0/22<\/b>. A more specific route, <b>10.0.5.0 255.255.255.0 via Gi1<\/b>, reaches File Server 2. <b>Router B<\/b> sends 10.0.1.x out Gi3 because of <b>10.0.0.0/22<\/b>, so add <b>10.0.1.0 255.255.255.0 via Gi2<\/b> to reach Workstation A. <b>Router C<\/b> already has correct routes in both directions.\":\"<b>Not quite.<\/b> \"+per+\". Compare each routing table with the diagram: does the best match for each subnet leave through the interface where that subnet is attached? Remember that the longest prefix wins. Reopen a router to see your marked fields.\";\n  pbqReport(score,MAX);pbqHeight();\n});\n$(\"btn-reset\").addEventListener(\"click\",function(){saved={A:blank(),B:blank(),C:blank()};clearCheck();close();drawArt();pbqReport(null,MAX);pbqHeight();});\nsaved={A:blank(),B:blank(),C:blank()};\n[[\"A\",256],[\"B\",583],[\"C\",415]].forEach(function(q){\n  var b=document.createElement(\"button\");b.type=\"button\";b.className=\"rtr\";b.dataset.r=q[0];b.setAttribute(\"aria-label\",\"Open Router \"+q[0]);\n  b.style.left=(q[1]/8.28)+\"%\";b.style.top=(228/4.97)+\"%\";b.style.width=(96/8.28)+\"%\";b.style.height=(98/4.97)+\"%\";\n  b.addEventListener(\"click\",function(){open(q[0]);});$(\"net\").appendChild(b);\n});\ndrawArt();\nwindow.addEventListener(\"load\",pbqHeight);window.addEventListener(\"resize\",pbqHeight);setTimeout(pbqHeight,120);\n<\/script>\n<script>\n(function(){\nvar exam=false;try{exam=parent.document.body.classList.contains(\"exam-mode\");}catch(e){}\nvar b=document.getElementById(\"btn-show\"),k=document.getElementById(\"key\");\nif(exam){b.style.display=\"none\";return;}\nfunction set(on){k.classList.toggle(\"show\",on);b.textContent=on?\"Hide answer\":\"Show answer\";b.setAttribute(\"aria-expanded\",on);pbqHeight();}\nb.addEventListener(\"click\",function(){var on=!k.classList.contains(\"show\");set(on);if(on){setTimeout(function(){k.scrollIntoView({block:\"nearest\",behavior:\"smooth\"});},150);}});\ndocument.getElementById(\"btn-reset\").addEventListener(\"click\",function(){set(false);});\ndocument.getElementById(\"btn-check\").addEventListener(\"click\",function(){var f=document.getElementById(\"fbk\");if(f.classList.contains(\"part\")){f.insertAdjacentHTML(\"beforeend\",\" Press <b>Show answer<\/b> to see the answer key.\");pbqHeight();}});\n})();\n<\/script>\n<\/body><\/html>\n" }
+,{ type:"embed", id:"switch", kind:"Performance-based", domain:"Network Implementation", title:"Switchport and VLAN configuration", height:930, max:8,
+    scenario:["<b>Performance-based question.<\/b> A network technician replaced an access layer switch and needs to reconfigure it to allow the connected devices to connect to the correct networks.", "<b>Instructions:<\/b> Click on the appropriate port(s) on Switch 1 and Switch 3 to verify or reconfigure the correct settings:<br>• Ensure each device accesses only its correctly associated network.<br>• Disable all unused switchports.<br>• Require fault-tolerant connections between the switches.<br>• Only make necessary changes to complete the above requirements. If at any time you would like to bring back the initial state of the simulation, please click the <b>Reset All<\/b> button."],
+    html: "<!DOCTYPE html>\n<html lang=\"en\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Switchport and VLAN Configuration \u2014 PBQ<\/title>\n<style>\n*{box-sizing:border-box}\nbody{margin:0;background:#eef1f4;color:#1c2430;font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif;padding:16px}\n.wrap{max-width:1040px;margin:0 auto}\n.app{position:relative;background:#fff;border:1px solid #c7ced6;border-radius:12px;overflow:hidden;min-height:620px;display:flex;align-items:center}\n.scroll{overflow-x:auto;width:100%}\n.net{position:relative;min-width:700px;aspect-ratio:828/497}\n.net>svg{position:absolute;inset:0;width:100%;height:100%}\n.rtr{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;padding:0}\n.rtr:hover,.rtr:focus-visible{background:rgba(0,117,255,.1);outline:2px solid #0075ff}\n.modal{position:absolute;inset:0;background:rgba(20,35,55,.45);display:none;justify-content:center;align-items:center;padding:12px;z-index:5}\n.modal.show{display:flex}\n.win{display:flex;flex-direction:column;width:100%;max-width:640px;height:590px;background:#fff;border:1.5px solid #0a6fe0;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}\n.win-h{display:flex;justify-content:space-between;align-items:center;background:#0075ff;color:#fff;font-weight:700;padding:10px 18px;font-size:16px}\n.win-h button{background:none;border:2px solid #fff;border-radius:5px;color:#fff;width:26px;height:26px;line-height:1;font-size:13px;cursor:pointer;padding:0}\n.tabs{display:flex;gap:2px;padding:10px 10px 0}\n.tabs button{border:0;background:#eef0f6;color:#7d86a8;font:15px Georgia,\"Times New Roman\",serif;padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer}\n.tabs button[aria-selected=true]{background:#dcdee4;color:#2f6fe0}\n.pane{flex:1;min-height:0;margin:0 10px 10px;display:none}\n.pane.show{display:block}\n.term{height:100%;margin:0;overflow:auto;background:#000;color:#eee;padding:16px 12px;font:12px/1.55 Consolas,\"Cascadia Mono\",Menlo,\"DejaVu Sans Mono\",monospace}\n.cfg{height:100%;overflow:auto;font:15px Georgia,\"Times New Roman\",serif;color:#222}\n.cfg-in{background:#dcdee4;padding:16px 12px 18px}\n.found{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}\n.yn{display:flex;gap:18px;flex:1;min-width:150px;background:#ffbf00;border-radius:5px;padding:8px 12px}\n.yn label{display:flex;align-items:center;gap:6px;cursor:pointer}\nfieldset{border:1px solid #bfc3cc;border-radius:5px;margin:0;padding:6px 10px 14px}\nlegend{font-weight:700;padding:0 10px}\n.row{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}\n.row input,.row select{width:100%;height:34px;border:1px solid #b9c6da;border-radius:5px;background:#fff;color:#111;padding:0 10px;font:14px Tahoma,\"Segoe UI\",sans-serif}\n.good{outline:3px solid #17a34a}\n.bad{outline:3px solid #dc2626}\n.win-f{display:flex;align-items:center;gap:10px;padding:12px;background:#f6f7f9;border-top:1px solid #ddd}\n.win-f button{border:0;border-radius:5px;color:#fff;font:15px Tahoma,\"Segoe UI\",sans-serif;padding:8px 20px;cursor:pointer}\n.b-def{background:#7f8894}.b-save{background:#1e8e3e;margin-left:auto}.b-close{background:#6c757d}\n.note{font-size:13px;color:#116b39;font-weight:700}\n.note.warn{color:#8a5a00}\n.hint{margin:8px 2px 0;color:#5b6673;font-size:12.5px}\n.actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}\n.btn{border:1.5px solid #000;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}\n.btn.primary{background:#0070f0;color:#fff;border-color:#0a4ea8}\n.btn.ghost{background:#fff;color:#2a333d}\n.pill{margin-left:auto;font-weight:800;padding:8px 14px;border-radius:999px;background:#eef2f7;border:1px solid #c7ced6}\n.pill.pass{background:#e9f7ef;color:#116b39;border-color:#9bdcb6}\n.pill.part{background:#fff6e6;color:#8a5a00;border-color:#f0d49a}\n.fbk{margin-top:10px;padding:11px 14px;border-radius:10px;display:none;font-size:13.5px}\n.fbk.show{display:block}\n.fbk.pass{background:#e9f7ef;border:1px solid #9bdcb6;color:#14603a}\n.fbk.part{background:#fff6e6;border:1px solid #f0d49a;color:#7a4e00}\n@media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}.win-f{flex-wrap:wrap;gap:8px;padding:10px 8px}.win-f button{padding:8px 10px;font-size:13px}.note{order:-1;width:100%;font-size:12px;min-height:18px}}\n.app{min-height:740px}\n.net{min-width:700px;aspect-ratio:768/442}\n.win{max-width:450px;height:auto;max-height:100%;font-family:Arial,Helvetica,sans-serif}\n.win-b{flex:1;min-height:0;overflow:auto;padding:4px 10px 10px}\n.top{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}\n.win-b fieldset{min-width:0;border:1px solid #d3d6dc;padding:4px 10px 12px;margin-top:4px}\n.win-b legend{font-size:15px;padding:0 6px}\n.sw-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}\n.sw-row>span:first-child{width:42px}\n.sw{position:relative;width:34px;height:19px;border-radius:12px;border:2px solid #222;background:#fff;cursor:pointer;padding:0;flex:none}\n.sw:after{content:\"\";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#222;transition:left .15s}\n.sw[aria-checked=true]{background:#128212;border-color:#128212}\n.sw[aria-checked=true]:after{left:17px;background:#fff}\n.rad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px;font-size:14px}\n.rad>span{width:52px}\n.rad label{display:flex;align-items:center;gap:3px;cursor:pointer}\n.rad input{margin:0}\n.add{display:flex;gap:8px;margin-top:8px}\n.add button{border:0;border-radius:4px;background:#1e8e3e;color:#fff;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap}\n.add button:disabled{background:#aeb3b8;cursor:default}\n.add select,.card select{border:1px solid #b9c6da;border-radius:4px;background:#fff;color:#222;height:34px;font-size:14px;padding:0 6px}\n.add select{flex:1;min-width:0}\n.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;min-height:96px;align-content:start}\n.card{position:relative;border:1px solid #d3d6dc;border-left:3px solid #55595f;border-radius:4px;padding:6px 8px 9px}\n.card b{display:block;font-weight:400;font-size:16px}\n.card small{display:block;color:#555;font-weight:700;font-size:12px;margin:4px 0 6px}\n.card select{width:100%}\n.card button{position:absolute;top:3px;right:3px;width:17px;height:17px;border:0;border-radius:50%;background:#000;color:#fff;font-size:10px;line-height:17px;padding:0;cursor:pointer}\n.verdict{margin:6px 0 0;font-weight:700;font-size:13.5px;padding:7px 10px;border-radius:5px;display:none}\n.verdict.good{display:block;outline:0;background:#e9f7ef;color:#116b39}\n.verdict.bad{display:block;outline:0;background:#fdecec;color:#a11212}\n@media(max-width:560px){.top{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:400px){.modal{padding:5px}.cards{grid-template-columns:1fr}.win-f button{padding:7px 8px;font-size:12px}.win-b{padding:4px 7px 8px}}\n\n.key{display:none;margin-top:10px;background:#fff;border:2px solid #0070f0;border-radius:10px;padding:12px 14px;font-size:13.5px;overflow-x:auto}\n.key.show{display:block}\n.key h2{margin:0 0 8px;font-size:15px;color:#0a4ea8}\n.key table{width:100%;border-collapse:collapse;font:13px/1.4 inherit;font-family:inherit}\n.key th,.key td{border:1px solid #c7ced6;padding:6px 8px;text-align:left;white-space:normal;color:#1c2430}\n.key th{background:#e8f1fd}\n.key p{margin:9px 0 0}\n@media(max-width:560px){.key table,.key tbody,.key tr,.key td{display:block;width:100%}.key tr:first-child{display:none}.key tr{border:1px solid #c7ced6;border-radius:6px;overflow:hidden;margin-bottom:8px}.key td{border:0;padding:4px 8px}.key td:first-child{background:#e8f1fd;font-weight:700}.key td:before{content:attr(data-l) \": \";font-weight:700}}\n<\/style><\/head>\n<body>\n<div class=\"wrap\">\n  <div class=\"app\">\n    <div class=\"scroll\"><div class=\"net\" id=\"net\"><svg id=\"art\" viewBox=\"0 0 768 442\" role=\"img\" aria-label=\"Core switch connected to Switch 1, which connects to Switch 2 and Switch 3 and their devices\"><\/svg><\/div><\/div>\n    <div class=\"modal\" id=\"modal\" role=\"dialog\" aria-labelledby=\"m-title\">\n      <div class=\"win\">\n        <div class=\"win-h\"><span id=\"m-title\"><\/span><button type=\"button\" id=\"m-x\" aria-label=\"Close\">&#10006;<\/button><\/div>\n        <div class=\"win-b\">\n          <div class=\"verdict\" id=\"verdict\"><\/div>\n          <div class=\"top\">\n            <fieldset><legend>Status<\/legend>\n              <div class=\"sw-row\"><span>Port<\/span><button type=\"button\" class=\"sw\" role=\"switch\" id=\"f-en\" aria-label=\"Port\"><\/button><span id=\"t-en\"><\/span><\/div>\n              <div class=\"sw-row\"><span>LACP<\/span><button type=\"button\" class=\"sw\" role=\"switch\" id=\"f-lacp\" aria-label=\"LACP\"><\/button><span id=\"t-lacp\"><\/span><\/div>\n            <\/fieldset>\n            <fieldset><legend>Wired<\/legend>\n              <div class=\"rad\"><span>Speed<\/span><label><input type=\"radio\" name=\"speed\" value=\"Auto\">Auto<\/label><label><input type=\"radio\" name=\"speed\" value=\"100\">100<\/label><label><input type=\"radio\" name=\"speed\" value=\"1000\">1000<\/label><\/div>\n              <div class=\"rad\"><span>Duplex<\/span><label><input type=\"radio\" name=\"duplex\" value=\"Auto\">Auto<\/label><label><input type=\"radio\" name=\"duplex\" value=\"Half\">Half<\/label><label><input type=\"radio\" name=\"duplex\" value=\"Full\">Full<\/label><\/div>\n            <\/fieldset>\n          <\/div>\n          <fieldset><legend>VLAN Configuration<\/legend>\n            <div class=\"add\"><button type=\"button\" id=\"add\" disabled>&#8853; Add VLAN<\/button><select id=\"pick\" aria-label=\"VLAN to add\"><\/select><\/div>\n            <div class=\"cards\" id=\"cards\"><\/div>\n          <\/fieldset>\n        <\/div>\n        <div class=\"win-f\"><button type=\"button\" class=\"b-def\" id=\"m-def\">Reset to Default<\/button><span class=\"note\" id=\"m-note\" aria-live=\"polite\"><\/span><button type=\"button\" class=\"b-save\" id=\"m-save\">Save<\/button><button type=\"button\" class=\"b-close\" id=\"m-close\">Close<\/button><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n  <p class=\"hint\">Click a port with a triangle under it (Switch 1 and Switch 3). Press <b>Save<\/b> to keep your changes; <b>Close<\/b> discards unsaved ones.<\/p>\n  <div class=\"actions\">\n    <button type=\"button\" class=\"btn primary\" id=\"btn-check\">Check answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-show\" aria-expanded=\"false\">Show answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-reset\">Reset All<\/button>\n    <span class=\"pill\" id=\"pill\">Not checked<\/span>\n  <\/div>\n  <div class=\"fbk\" id=\"fbk\"><\/div>\n  <div class=\"key\" id=\"key\"><h2>Answer key<\/h2><table><tr><th>Switch and port<\/th><th>Port<\/th><th>LACP<\/th><th>VLANs<\/th><\/tr><tr><td data-l=\"Switch and port\">Switch 1, all ports<\/td><td data-l=\"Port\">No change<\/td><td data-l=\"LACP\">No change<\/td><td data-l=\"VLANs\">No change<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, ports 1 and 2<\/td><td data-l=\"Port\">Enabled<\/td><td data-l=\"LACP\">Enabled<\/td><td data-l=\"VLANs\">60, 90, 120, 220 tagged<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, ports 3 and 5<\/td><td data-l=\"Port\">Disabled<\/td><td data-l=\"LACP\">Disabled<\/td><td data-l=\"VLANs\">Not graded<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, port 4<\/td><td data-l=\"Port\">Enabled<\/td><td data-l=\"LACP\">Disabled<\/td><td data-l=\"VLANs\">120 untagged, 220 tagged<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, port 6<\/td><td data-l=\"Port\">Enabled<\/td><td data-l=\"LACP\">Disabled<\/td><td data-l=\"VLANs\">120 untagged<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, port 7<\/td><td data-l=\"Port\">Enabled<\/td><td data-l=\"LACP\">Disabled<\/td><td data-l=\"VLANs\">60 untagged<\/td><\/tr><tr><td data-l=\"Switch and port\">Switch 3, port 8<\/td><td data-l=\"Port\">Enabled<\/td><td data-l=\"LACP\">Disabled<\/td><td data-l=\"VLANs\">90 untagged<\/td><\/tr><\/table><p>Speed stays 1000 and duplex stays Full. On ports 1 and 2, VLAN 1 may be removed or left untagged.<\/p><p><b>Why:<\/b> LACP gives fault-tolerant links between switches, both ends of a link must carry the same VLANs, unused ports are disabled, and a phone with a PC behind it needs a tagged voice VLAN plus an untagged data VLAN.<\/p><\/div>\n<\/div>\n\n<script>\nvar PBQ_ID=\"switch\";\nfunction pbqReport(s,m){try{parent.postMessage({type:\"pbq-score\",id:PBQ_ID,score:s,max:m},\"*\");}catch(e){}}\nfunction pbqHeight(){try{parent.postMessage({type:\"pbq-height\",id:PBQ_ID,h:document.body.scrollHeight},\"*\");}catch(e){}}\nfunction $(id){return document.getElementById(id);}\nvar X1=[68,105,142,179,215,252,290,327], X3=[461,498,535,572,609,646,684,720];\nvar Y={1:191,3:268};\nvar VL=[\"1\",\"60\",\"90\",\"120\",\"150\",\"220\"];\nfunction cfg(en,lacp,v){return {en:en,lacp:lacp,speed:\"1000\",duplex:\"Full\",vlans:v};}\nfunction tag(list){var o={};list.forEach(function(v){o[v]=\"T\";});return o;}\nfunction defaults(){\n  var d={},i;\n  var all=[\"60\",\"90\",\"120\",\"150\",\"220\"];\n  d[\"1-1\"]=cfg(true,true,tag(all));d[\"1-2\"]=cfg(true,true,tag(all));\n  d[\"1-3\"]=cfg(true,false,{\"90\":\"U\"});d[\"1-4\"]=cfg(true,false,{\"90\":\"U\"});\n  d[\"1-5\"]=cfg(true,true,tag([\"60\",\"120\",\"150\"]));d[\"1-6\"]=cfg(true,true,tag([\"60\",\"120\",\"150\"]));\n  d[\"1-7\"]=cfg(true,true,tag([\"60\",\"90\",\"120\",\"220\"]));d[\"1-8\"]=cfg(true,true,tag([\"60\",\"90\",\"120\",\"220\"]));\n  for(i=1;i<=8;i++){d[\"3-\"+i]=cfg(i>2,false,{\"1\":\"U\"});}\n  return d;\n}\nvar DEF=defaults(), saved=defaults(), current=null, draft=null, checked=false, MAX=8;\nvar WANT={\"3-1\":\"trunk\",\"3-2\":\"trunk\",\"3-3\":\"off\",\"3-4\":{\"120\":\"U\",\"220\":\"T\"},\"3-5\":\"off\",\"3-6\":{\"120\":\"U\"},\"3-7\":{\"60\":\"U\"},\"3-8\":{\"90\":\"U\"}};\nvar IDS=Object.keys(DEF);\nfunction canon(c){return [c.en,c.lacp,c.speed,c.duplex].concat(VL.map(function(v){return c.vlans[v]||\"-\";})).join(\"|\");}\nfunction changed(id){return canon(saved[id])!==canon(DEF[id]);}\nfunction correct(id){\n  var c=saved[id],w=WANT[id];\n  if(!w){return !changed(id);}\n  if(w===\"off\"){return !c.en&&!c.lacp;}\n  var v=JSON.parse(JSON.stringify(c.vlans)),trunk=w===\"trunk\";\n  if(trunk){w=tag([\"60\",\"90\",\"120\",\"220\"]);if(v[\"1\"]===\"U\"){delete v[\"1\"];}}\n  return c.en&&c.lacp===trunk&&c.speed===\"1000\"&&c.duplex===\"Full\"&&VL.every(function(k){return (v[k]||\"\")===(w[k]||\"\");});\n}\nfunction good(){return Object.keys(WANT).filter(correct).length;}\nfunction broken(){return IDS.filter(function(i){return !WANT[i]&&changed(i);});}\nfunction score(){return Math.max(0,good()-broken().length);}\n\nfunction t(x,y,s,o){o=o||{};return '<text x=\"'+x+'\" y=\"'+y+'\" text-anchor=\"'+(o.a||\"middle\")+'\" font-size=\"'+(o.s||9.5)+'\" fill=\"'+(o.c||\"#1d1f22\")+'\"'+(o.b?' font-weight=\"700\"':'')+'>'+s+'<\/text>';}\nfunction box(x,y){var o='<rect x=\"'+x+'\" y=\"'+y+'\" width=\"353\" height=\"33\" fill=\"#fff\" stroke=\"#dfe2e5\" stroke-width=\"1.4\"/>',i;\n  for(i=0;i<3;i++){o+='<circle cx=\"'+(x+7)+'\" cy=\"'+(y+8+i*8.5)+'\" r=\"2.8\" fill=\"#c4c7ca\"/><circle cx=\"'+(x+346)+'\" cy=\"'+(y+8+i*8.5)+'\" r=\"2.8\" fill=\"#c4c7ca\"/>';}\n  for(i=0;i<8;i++){o+='<path d=\"M'+(x+17+i*3.4)+' '+(y+6)+'v21\" stroke=\"#c9ccd0\" stroke-width=\"1\"/>';}\n  return o;}\nfunction port(x,y,up){var c=up?\"#27a243\":\"#d4d7da\";\n  return '<rect x=\"'+(x-12)+'\" y=\"'+(y-9)+'\" width=\"24\" height=\"18\" fill=\"#fff\" stroke=\"#26282b\" stroke-width=\"1.5\"/><path d=\"M'+(x-11.3)+' '+(y+4)+'h6q5.3 7 10.6 0h6v4.3h-22.6z\" fill=\"'+c+'\"/><path d=\"M'+(x-6)+' '+(y+9)+'q6-8 12 0z\" fill=\"#fff\"/><path d=\"M'+(x-6)+' '+(y+9)+'q6-7 12 0\" fill=\"none\" stroke=\"#26282b\" stroke-width=\"1.2\"/>';}\nfunction link(d){return '<path d=\"'+d+'\" fill=\"none\" stroke=\"#3a9ea8\" stroke-width=\"1.2\"/>';}\nfunction dot(x,y){return '<circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"3.8\" fill=\"#1f98a8\"/>';}\nfunction tri(x,y,c){return '<path d=\"M'+x+' '+y+'l6 7h-12z\" fill=\"'+c+'\"/>';}\nfunction server(x,y){var o=\"\",i;for(i=0;i<3;i++){o+='<rect x=\"'+(x-14)+'\" y=\"'+(y+i*6.2)+'\" width=\"28\" height=\"5.4\" rx=\"1\" fill=\"#fff\" stroke=\"#3b3e42\" stroke-width=\"1\"/><path d=\"M'+(x-10)+' '+(y+i*6.2+2.7)+'h6\" stroke=\"#3b3e42\" stroke-width=\"1.4\" stroke-dasharray=\"1.3 1\"/><circle cx=\"'+(x+9)+'\" cy=\"'+(y+i*6.2+2.7)+'\" r=\"1.2\" fill=\"'+(i?\"#3b3e42\":\"#e8c21c\")+'\"/>';}return o;}\nfunction pc(x,y){return '<g fill=\"#fff\" stroke=\"#55585d\" stroke-width=\"1.2\"><rect x=\"'+(x-15)+'\" y=\"'+(y+2)+'\" width=\"20\" height=\"15\" rx=\"1\"/><path d=\"M'+(x-5)+' '+(y+17)+'v4M'+(x-11)+' '+(y+21)+'h12\"/><rect x=\"'+(x+6)+'\" y=\"'+y+'\" width=\"9\" height=\"22\" rx=\"1\"/><path d=\"M'+(x+8)+' '+(y+4)+'h5M'+(x+8)+' '+(y+7)+'h5\"/><\/g><circle cx=\"'+(x+10.5)+'\" cy=\"'+(y+17)+'\" r=\"2.2\" fill=\"#e8c21c\"/>';}\nfunction printer(x,y){return '<g fill=\"#fff\" stroke=\"#6a6d72\" stroke-width=\"1.2\"><path d=\"M'+(x-8)+' '+(y+9)+'V'+y+'h16v9\"/><rect x=\"'+(x-13)+'\" y=\"'+(y+8)+'\" width=\"26\" height=\"13\" rx=\"2\"/><rect x=\"'+(x-8)+'\" y=\"'+(y+16)+'\" width=\"16\" height=\"10\"/><path d=\"M'+(x-5)+' '+(y+20)+'h10M'+(x-5)+' '+(y+23)+'h10\"/><\/g>';}\nfunction laptop(x,y){return '<g fill=\"#fff\" stroke=\"#6a6d72\" stroke-width=\"1.2\"><rect x=\"'+(x-11)+'\" y=\"'+y+'\" width=\"22\" height=\"15\" rx=\"1\"/><path d=\"M'+(x-15)+' '+(y+16)+'h30l-2 4h-26z\"/><\/g>';}\nfunction ap(x,y){return '<g fill=\"none\" stroke=\"#55585d\" stroke-width=\"1.2\"><path d=\"M'+(x-8)+' '+(y+16)+'V'+(y+7)+'M'+(x-8)+' '+(y+3)+'a5 5 0 015 5M'+(x-8)+' '+(y-1)+'a9 9 0 019 9\"/><circle cx=\"'+(x-8)+'\" cy=\"'+(y+7)+'\" r=\"1.4\"/><rect x=\"'+(x-14)+'\" y=\"'+(y+16)+'\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#fff\"/><path d=\"M'+x+' '+(y+20)+'h10\" stroke-width=\"2\" stroke-dasharray=\"2 2\"/><\/g>';}\nfunction phone(x,y){return '<g fill=\"#fff\" stroke=\"#6a6d72\" stroke-width=\"1.3\"><path d=\"M'+(x-9)+' '+(y+9)+'h18l5 12h-28z\"/><path d=\"M'+(x-13)+' '+(y+8)+'q-1-8 7-8h12q8 0 7 8h-6l-1-4h-12l-1 4z\"/><circle cx=\"'+x+'\" cy=\"'+(y+15)+'\" r=\"3.4\"/><\/g>';}\n\nfunction drawArt(){\n  var o='<rect width=\"768\" height=\"442\" fill=\"#fff\"/>',i;\n  o+=box(10,26)+box(10,174)+box(402,101)+box(402,252);\n  o+=t(12,22,\"Core Switch\",{a:\"start\",b:1,s:11})+t(12,170,\"Switch 1\",{a:\"start\",b:1,s:11})+t(753,95,\"Switch 2\",{a:\"end\",b:1,s:11})+t(753,245,\"Switch 3\",{a:\"end\",b:1,s:11});\n  for(i=0;i<8;i++){o+=port(X1[i],42,i<2)+port(X3[i],117,i!==5)+port(X1[i],191,saved[\"1-\"+(i+1)].en);\n    var up=saved[\"3-\"+(i+1)].en;\n    o+=port(X3[i],268,up);}\n  if(current){var p=current.split(\"-\");o+='<rect x=\"'+((p[0]===\"1\"?X1:X3)[p[1]-1]-14)+'\" y=\"'+(Y[p[0]]-11)+'\" width=\"28\" height=\"22\" rx=\"4\" fill=\"none\" stroke=\"#12a5d8\" stroke-width=\"3\"/>';}\n  o+=link(\"M68 42V191M105 42V191M142 191V228M179 191V228M215 191L461 117M252 191L498 117M290 191L461 268M327 191L498 268\");\n  o+=link(\"M535 117V148M572 117V148M609 117V148M684 117V148M720 117V148M572 268V301M572 324V354M646 268V300M684 268V300M720 268V300\");\n  [[68,42],[105,42]].forEach(function(q){o+=dot(q[0],q[1]);});\n  for(i=0;i<8;i++){o+=dot(X1[i],191)+dot(X3[i],117)+dot(X3[i],268);}\n  [\"1\",\"3\"].forEach(function(s){for(i=0;i<8;i++){var id=s+\"-\"+(i+1),c=\"#6a7078\";\n    if(checked&&(WANT[id]||changed(id))){c=correct(id)?\"#17a34a\":\"#dc2626\";}else if(changed(id)){c=\"#0075ff\";}\n    o+=tri((s===\"1\"?X1:X3)[i],Y[s]+13,c);}});\n  o+=server(142,229)+t(142,259,\"Server\")+t(142,270,\"1\")+server(179,229)+t(179,259,\"Server\")+t(179,270,\"2\");\n  o+=pc(535,150)+t(535,186,\"PC1\")+pc(572,150)+t(572,186,\"PC2\")+printer(609,149)+t(609,186,\"Printer\")+t(609,197,\"2\");\n  o+=ap(684,150)+t(684,186,\"AP1\")+ap(720,150)+t(720,186,\"AP2\")+laptop(646,208)+t(646,238,\"Mobile Users\");\n  o+=phone(572,302)+pc(572,355)+t(572,392,\"PC3\")+laptop(646,301)+t(646,336,\"Laptop\")+t(646,347,\"2\")+printer(684,300)+t(684,336,\"Printer\")+t(684,347,\"2\")+server(720,302)+t(720,336,\"Server\")+t(720,347,\"2\");\n  o+=t(25,333,\"LEGEND\",{a:\"start\",b:1,s:11})+'<rect x=\"23\" y=\"338\" width=\"288\" height=\"86\" fill=\"#fff\" stroke=\"#c9ccd0\"/><rect x=\"160\" y=\"338.5\" width=\"71\" height=\"85\" fill=\"#e3e5e7\"/>';\n  o+=t(35,353,\"VLAN\",{a:\"start\",b:1,s:11})+t(81,353,\"Description\",{a:\"start\",b:1,s:11});\n  [[\"60\",\"Printers\"],[\"90\",\"Servers\"],[\"120\",\"Wired Users\"],[\"150\",\"WLAN\"],[\"220\",\"Voice\"]].forEach(function(v,k){var y=368+k*12;o+=t(64,y,v[0],{a:\"end\"})+t(81,y,v[1],{a:\"start\"});});\n  o+='<rect x=\"169\" y=\"358\" width=\"53\" height=\"16\" fill=\"#27a243\"/>'+t(195.5,369.5,\"Port Up\",{c:\"#fff\",b:1})+'<rect x=\"169\" y=\"388\" width=\"53\" height=\"16\" fill=\"#fff\"/>'+t(195.5,399.5,\"Port Down\",{b:1});\n  o+=port(271,355,true)+tri(271,365,\"#6a7078\")+t(271,380,\"Clickable\")+port(271,397,true)+t(271,418,\"Not Clickable\");\n  $(\"art\").innerHTML='<g font-family=\"Arial,Helvetica,sans-serif\">'+o+'<\/g>';\n}\nfunction copy(c){return JSON.parse(JSON.stringify(c));}\nfunction render(){\n  [\"en\",\"lacp\"].forEach(function(k){$(\"f-\"+k).setAttribute(\"aria-checked\",draft[k]);$(\"t-\"+k).textContent=draft[k]?\"Enabled\":\"Disabled\";});\n  [\"speed\",\"duplex\"].forEach(function(n){Array.prototype.forEach.call(document.getElementsByName(n),function(x){x.checked=x.value===draft[n];});});\n  $(\"pick\").innerHTML='<option value=\"\"><\/option>'+VL.map(function(v){return '<option value=\"'+v+'\"'+(draft.vlans[v]?\" disabled\":\"\")+'>VLAN '+v+'<\/option>';}).join(\"\");\n  $(\"add\").disabled=true;\n  $(\"cards\").innerHTML=VL.filter(function(v){return draft.vlans[v];}).map(function(v){var u=draft.vlans[v]===\"U\";\n    return '<div class=\"card\"><button type=\"button\" data-del=\"'+v+'\" aria-label=\"Remove VLAN '+v+'\">&#10006;<\/button><b>VLAN'+v+'<\/b><small>Port Tagging<\/small><select data-v=\"'+v+'\" aria-label=\"VLAN '+v+' tagging\"><option value=\"T\"'+(u?\"\":\" selected\")+'>Tagged<\/option><option value=\"U\"'+(u?\" selected\":\"\")+'>UnTagged<\/option><\/select><\/div>';}).join(\"\");\n}\nfunction note(s,warn){$(\"m-note\").textContent=s;$(\"m-note\").className=\"note\"+(warn?\" warn\":\"\");}\nfunction verdict(){\n  var v=$(\"verdict\");v.className=\"verdict\";\n  if(!checked||!current||!(WANT[current]||changed(current))){return;}\n  var ok=correct(current);v.className=\"verdict \"+(ok?\"good\":\"bad\");\n  v.textContent=ok?\"This port is configured correctly.\":(WANT[current]?\"This port is not configured correctly.\":\"This port did not need any changes.\");\n}\nfunction dirty(){render();note(\"Not saved\",true);$(\"verdict\").className=\"verdict\";}\nfunction open(id){current=id;draft=copy(saved[id]);var p=id.split(\"-\");$(\"m-title\").textContent=\"Switch \"+p[0]+\" - Port \"+p[1]+\" Configuration\";\n  render();note(\"\");verdict();$(\"modal\").classList.add(\"show\");document.querySelector(\".win-b\").scrollTop=0;drawArt();}\nfunction close(){$(\"modal\").classList.remove(\"show\");current=null;drawArt();}\nfunction clearCheck(){checked=false;$(\"pill\").className=\"pill\";$(\"pill\").textContent=\"Not checked\";$(\"fbk\").className=\"fbk\";}\nfunction commit(){clearCheck();drawArt();verdict();pbqReport(IDS.some(changed)?score():null,MAX);pbqHeight();}\n$(\"f-en\").addEventListener(\"click\",function(){draft.en=!draft.en;dirty();});\n$(\"f-lacp\").addEventListener(\"click\",function(){draft.lacp=!draft.lacp;dirty();});\ndocument.querySelector(\".win-b\").addEventListener(\"change\",function(e){\n  var x=e.target;\n  if(x.id===\"pick\"){$(\"add\").disabled=!x.value;return;}\n  if(x.name===\"speed\"||x.name===\"duplex\"){draft[x.name]=x.value;}else if(x.dataset.v){draft.vlans[x.dataset.v]=x.value;}\n  dirty();\n});\n$(\"add\").addEventListener(\"click\",function(){var v=$(\"pick\").value;if(v){draft.vlans[v]=\"T\";dirty();}});\n$(\"cards\").addEventListener(\"click\",function(e){var v=e.target.dataset.del;if(v){delete draft.vlans[v];dirty();}});\n$(\"m-save\").addEventListener(\"click\",function(){saved[current]=copy(draft);commit();note(\"Saved\");});\n$(\"m-def\").addEventListener(\"click\",function(){saved[current]=copy(DEF[current]);draft=copy(DEF[current]);render();commit();note(\"Reset to default\");});\n$(\"m-close\").addEventListener(\"click\",close);$(\"m-x\").addEventListener(\"click\",close);\ndocument.addEventListener(\"keydown\",function(e){if(e.key===\"Escape\")close();});\n$(\"btn-check\").addEventListener(\"click\",function(){\n  checked=true;close();\n  var s=score(),full=s===MAX,b=broken();\n  $(\"pill\").className=\"pill\"+(full?\" pass\":(s>0?\" part\":\"\"));$(\"pill\").textContent=s+\" / \"+MAX;\n  $(\"fbk\").className=\"fbk show \"+(full?\"pass\":\"part\");\n  $(\"fbk\").innerHTML=full?\"<b>Correct.<\/b> Switch 1 needed no changes. On Switch 3, <b>ports 1 and 2<\/b> form the LACP uplink to Switch 1 (enabled, VLANs 60, 90, 120 and 220 tagged). <b>Ports 3 and 5<\/b> are unused, so they are disabled. <b>Port 4<\/b> carries VLAN 120 untagged for PC3 and VLAN 220 tagged for the phone. <b>Port 6<\/b> is VLAN 120, <b>port 7<\/b> is VLAN 60 and <b>port 8<\/b> is VLAN 90, all untagged.\":\"<b>Not quite.<\/b> \"+good()+\" of 8 ports that need work are correct.\"+(b.length?\" You lost points for changing ports that were already correct: \"+b.map(function(i){var p=i.split(\"-\");return \"Switch \"+p[0]+\" port \"+p[1];}).join(\", \")+\".\":\"\")+\" Port triangles are marked green or red. Match each port to the device attached to it, and make both ends of every switch-to-switch link agree.\";\n  pbqReport(s,MAX);pbqHeight();\n});\n$(\"btn-reset\").addEventListener(\"click\",function(){saved=defaults();clearCheck();close();pbqReport(null,MAX);pbqHeight();});\n[\"1\",\"3\"].forEach(function(s){(s===\"1\"?X1:X3).forEach(function(x,i){\n  var b=document.createElement(\"button\");b.type=\"button\";b.className=\"rtr\";b.dataset.p=s+\"-\"+(i+1);b.setAttribute(\"aria-label\",\"Configure Switch \"+s+\" port \"+(i+1));\n  b.style.left=((x-17)/7.68)+\"%\";b.style.top=((Y[s]-14)/4.42)+\"%\";b.style.width=(34/7.68)+\"%\";b.style.height=(36/4.42)+\"%\";\n  b.addEventListener(\"click\",function(){open(b.dataset.p);});$(\"net\").appendChild(b);\n});});\ndrawArt();\nwindow.addEventListener(\"load\",pbqHeight);window.addEventListener(\"resize\",pbqHeight);setTimeout(pbqHeight,120);\n<\/script>\n\n<script>\n(function(){\nvar exam=false;try{exam=parent.document.body.classList.contains(\"exam-mode\");}catch(e){}\nvar b=document.getElementById(\"btn-show\"),k=document.getElementById(\"key\");\nif(exam){b.style.display=\"none\";return;}\nfunction set(on){k.classList.toggle(\"show\",on);b.textContent=on?\"Hide answer\":\"Show answer\";b.setAttribute(\"aria-expanded\",on);pbqHeight();}\nb.addEventListener(\"click\",function(){var on=!k.classList.contains(\"show\");set(on);if(on){setTimeout(function(){k.scrollIntoView({block:\"nearest\",behavior:\"smooth\"});},150);}});\ndocument.getElementById(\"btn-reset\").addEventListener(\"click\",function(){set(false);});\ndocument.getElementById(\"btn-check\").addEventListener(\"click\",function(){var f=document.getElementById(\"fbk\");if(f.classList.contains(\"part\")){f.insertAdjacentHTML(\"beforeend\",\" Press <b>Show answer<\/b> to see the answer key.\");pbqHeight();}});\n})();\n<\/script>\n<\/body><\/html>\n" }
+,{ type:"embed", id:"office", kind:"Performance-based", domain:"Networking Concepts", title:"Network devices for a two-building office", height:760, max:5,
+    scenario:["<b>Performance-based question.<\/b> A network administrator has been tasked with configuring a network for a new corporate office. The office consists of two buildings, separated by 50 feet with no physical connectivity. The configuration must meet the following requirements:<br>• Devices in both buildings should be able to access the Internet.<br>• Security insists that all Internet traffic be inspected before entering the network.<br>• Desktops should not see traffic destined for other devices.", "<b>Instructions:<\/b> Select the appropriate network device for each location. Not all devices will be used, but all locations should be filled. If at any time you would like to bring back the initial state of the simulation, please click the <b>Reset All<\/b> button."],
+    html: "<!DOCTYPE html>\n<html lang=\"en\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Office Network Devices \u2014 PBQ<\/title>\n<style>\n*{box-sizing:border-box}\nbody{margin:0;background:#eef1f4;color:#1c2430;font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif;padding:16px}\n.wrap{max-width:1040px;margin:0 auto}\n.app{position:relative;background:#fff;border:1px solid #c7ced6;border-radius:12px;overflow:hidden;min-height:620px;display:flex;align-items:center}\n.scroll{overflow-x:auto;width:100%}\n.net{position:relative;min-width:700px;aspect-ratio:828/497}\n.net>svg{position:absolute;inset:0;width:100%;height:100%}\n.rtr{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;padding:0}\n.rtr:hover,.rtr:focus-visible{background:rgba(0,117,255,.1);outline:2px solid #0075ff}\n.modal{position:absolute;inset:0;background:rgba(20,35,55,.45);display:none;justify-content:center;align-items:center;padding:12px;z-index:5}\n.modal.show{display:flex}\n.win{display:flex;flex-direction:column;width:100%;max-width:640px;height:590px;background:#fff;border:1.5px solid #0a6fe0;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}\n.win-h{display:flex;justify-content:space-between;align-items:center;background:#0075ff;color:#fff;font-weight:700;padding:10px 18px;font-size:16px}\n.win-h button{background:none;border:2px solid #fff;border-radius:5px;color:#fff;width:26px;height:26px;line-height:1;font-size:13px;cursor:pointer;padding:0}\n.tabs{display:flex;gap:2px;padding:10px 10px 0}\n.tabs button{border:0;background:#eef0f6;color:#7d86a8;font:15px Georgia,\"Times New Roman\",serif;padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer}\n.tabs button[aria-selected=true]{background:#dcdee4;color:#2f6fe0}\n.pane{flex:1;min-height:0;margin:0 10px 10px;display:none}\n.pane.show{display:block}\n.term{height:100%;margin:0;overflow:auto;background:#000;color:#eee;padding:16px 12px;font:12px/1.55 Consolas,\"Cascadia Mono\",Menlo,\"DejaVu Sans Mono\",monospace}\n.cfg{height:100%;overflow:auto;font:15px Georgia,\"Times New Roman\",serif;color:#222}\n.cfg-in{background:#dcdee4;padding:16px 12px 18px}\n.found{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}\n.yn{display:flex;gap:18px;flex:1;min-width:150px;background:#ffbf00;border-radius:5px;padding:8px 12px}\n.yn label{display:flex;align-items:center;gap:6px;cursor:pointer}\nfieldset{border:1px solid #bfc3cc;border-radius:5px;margin:0;padding:6px 10px 14px}\nlegend{font-weight:700;padding:0 10px}\n.row{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}\n.row input,.row select{width:100%;height:34px;border:1px solid #b9c6da;border-radius:5px;background:#fff;color:#111;padding:0 10px;font:14px Tahoma,\"Segoe UI\",sans-serif}\n.good{outline:3px solid #17a34a}\n.bad{outline:3px solid #dc2626}\n.win-f{display:flex;align-items:center;gap:10px;padding:12px;background:#f6f7f9;border-top:1px solid #ddd}\n.win-f button{border:0;border-radius:5px;color:#fff;font:15px Tahoma,\"Segoe UI\",sans-serif;padding:8px 20px;cursor:pointer}\n.b-def{background:#7f8894}.b-save{background:#1e8e3e;margin-left:auto}.b-close{background:#6c757d}\n.note{font-size:13px;color:#116b39;font-weight:700}\n.note.warn{color:#8a5a00}\n.hint{margin:8px 2px 0;color:#5b6673;font-size:12.5px}\n.actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}\n.btn{border:1.5px solid #000;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}\n.btn.primary{background:#0070f0;color:#fff;border-color:#0a4ea8}\n.btn.ghost{background:#fff;color:#2a333d}\n.pill{margin-left:auto;font-weight:800;padding:8px 14px;border-radius:999px;background:#eef2f7;border:1px solid #c7ced6}\n.pill.pass{background:#e9f7ef;color:#116b39;border-color:#9bdcb6}\n.pill.part{background:#fff6e6;color:#8a5a00;border-color:#f0d49a}\n.fbk{margin-top:10px;padding:11px 14px;border-radius:10px;display:none;font-size:13.5px}\n.fbk.show{display:block}\n.fbk.pass{background:#e9f7ef;border:1px solid #9bdcb6;color:#14603a}\n.fbk.part{background:#fff6e6;border:1px solid #f0d49a;color:#7a4e00}\n@media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}.win-f{flex-wrap:wrap;gap:8px;padding:10px 8px}.win-f button{padding:8px 10px;font-size:13px}.note{order:-1;width:100%;font-size:12px;min-height:18px}}\n.app{min-height:560px}\n.net{min-width:600px;aspect-ratio:818/492}\n.slot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(250,252,250,.92);border:3px solid #f0a226;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;padding:2px;color:#17335c;font:700 12px/1.15 Arial,Helvetica,sans-serif;text-align:center}\n.slot:hover,.slot:focus-visible{background:#fff;outline:3px solid #0075ff}\n.slot .q{color:#f5a31c;font:900 clamp(36px,6.6vw,66px)/1 Arial,Helvetica,sans-serif}\n.slot svg{width:62%;height:auto}\n.slot.good{border-color:#17a34a;outline:3px solid #17a34a;background:#eefaf2}\n.slot.bad{border-color:#dc2626;outline:3px solid #dc2626;background:#fff1f1}\n.list{position:relative;width:100%;max-width:240px;background:#fff;border:1.5px solid #777;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:16px 14px 14px;font:16px Arial,Helvetica,sans-serif}\n.list .x{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:2px solid #fff;border-radius:50%;background:#000;color:#fff;font-size:11px;line-height:20px;padding:0;cursor:pointer}\n.list h2{margin:0 0 8px;font-size:12.5px;color:#555;font-weight:700}\n.opts{border:1px solid #666;border-radius:5px;overflow:hidden}\n.opts button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #999;padding:10px 12px;font:inherit;color:#111;cursor:pointer}\n.opts button:last-child{border-bottom:0}\n.opts button:hover,.opts button:focus-visible,.opts button[aria-pressed=true]{background:#dcecff}\n@media(max-width:560px){.slot{font-size:10px}}\n\n.key{display:none;margin-top:10px;background:#fff;border:2px solid #0070f0;border-radius:10px;padding:12px 14px;font-size:13.5px;overflow-x:auto}\n.key.show{display:block}\n.key h2{margin:0 0 8px;font-size:15px;color:#0a4ea8}\n.key table{width:100%;border-collapse:collapse;font:13px/1.4 inherit;font-family:inherit}\n.key th,.key td{border:1px solid #c7ced6;padding:6px 8px;text-align:left;white-space:normal;color:#1c2430}\n.key th{background:#e8f1fd}\n.key p{margin:9px 0 0}\n@media(max-width:560px){.key table,.key tbody,.key tr,.key td{display:block;width:100%}.key tr:first-child{display:none}.key tr{border:1px solid #c7ced6;border-radius:6px;overflow:hidden;margin-bottom:8px}.key td{border:0;padding:4px 8px}.key td:first-child{background:#e8f1fd;font-weight:700}.key td:before{content:attr(data-l) \": \";font-weight:700}}\n<\/style><\/head>\n<body>\n<div class=\"wrap\">\n  <div class=\"app\">\n    <div class=\"scroll\"><div class=\"net\" id=\"net\"><svg id=\"art\" viewBox=\"0 0 818 492\" role=\"img\" aria-label=\"Internet connection, Building A with four desktops, and Building B with laptops and a phone\"><\/svg><\/div><\/div>\n    <div class=\"modal\" id=\"modal\" role=\"dialog\" aria-labelledby=\"m-title\">\n      <div class=\"list\"><button type=\"button\" class=\"x\" id=\"m-x\" aria-label=\"Close\">&#10006;<\/button><h2 id=\"m-title\"><\/h2><div class=\"opts\" id=\"opts\"><\/div><\/div>\n    <\/div>\n  <\/div>\n  <p class=\"hint\">Click each <b>?<\/b> to choose a device. Click a filled location to change it.<\/p>\n  <div class=\"actions\">\n    <button type=\"button\" class=\"btn primary\" id=\"btn-check\">Check answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-show\" aria-expanded=\"false\">Show answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-reset\">Reset All<\/button>\n    <span class=\"pill\" id=\"pill\">Not checked<\/span>\n  <\/div>\n  <div class=\"fbk\" id=\"fbk\"><\/div>\n  <div class=\"key\" id=\"key\"><h2>Answer key<\/h2><table><tr><th>Location<\/th><th>Device<\/th><\/tr><tr><td data-l=\"Location\">Below the Internet<\/td><td data-l=\"Device\">Firewall or Router<\/td><\/tr><tr><td data-l=\"Location\">Middle<\/td><td data-l=\"Device\">The other of Firewall or Router<\/td><\/tr><tr><td data-l=\"Location\">Building A<\/td><td data-l=\"Device\">Switch<\/td><\/tr><tr><td data-l=\"Location\">Between the buildings<\/td><td data-l=\"Device\">WAP<\/td><\/tr><tr><td data-l=\"Location\">Building B<\/td><td data-l=\"Device\">Wireless range extender<\/td><\/tr><\/table><p><b>Why:<\/b> The firewall inspects Internet traffic and the router connects the office to the Internet. A switch sends each desktop only its own traffic. A WAP cabled to Building A covers the 50-foot gap, and the range extender repeats its signal in Building B.<\/p><\/div>\n<\/div>\n\n<script>\nvar PBQ_ID=\"office\";\nfunction pbqReport(s,m){try{parent.postMessage({type:\"pbq-score\",id:PBQ_ID,score:s,max:m},\"*\");}catch(e){}}\nfunction pbqHeight(){try{parent.postMessage({type:\"pbq-height\",id:PBQ_ID,h:document.body.scrollHeight},\"*\");}catch(e){}}\nfunction $(id){return document.getElementById(id);}\nvar DEV=[\"Switch\",\"WAP\",\"Hub\",\"Wireless range extender\",\"Router\",\"Firewall\"];\nfunction ico(d){return '<svg viewBox=\"0 0 48 36\" fill=\"none\" stroke=\"#1560c4\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">'+d+'<\/svg>';}\nvar ICON={\n\"Switch\":ico('<rect x=\"3\" y=\"8\" width=\"42\" height=\"20\" rx=\"3\"/><path d=\"M11 15h20l-4-3.5M37 21H17l4 3.5\"/>'),\n\"WAP\":ico('<rect x=\"9\" y=\"25\" width=\"30\" height=\"8\" rx=\"3\"/><path d=\"M24 25V14M18 14a6 6 0 0112 0M12 14a12 12 0 0124 0\"/>'),\n\"Hub\":ico('<circle cx=\"24\" cy=\"18\" r=\"6\"/><path d=\"M24 12V3M24 24v9M18 18H5M30 18h13\"/>'),\n\"Wireless range extender\":ico('<rect x=\"15\" y=\"13\" width=\"18\" height=\"20\" rx=\"4\"/><path d=\"M19 13V6M29 13V6M9 8q-6 9 0 18M39 8q6 9 0 18M21 23h6\"/>'),\n\"Router\":ico('<circle cx=\"24\" cy=\"18\" r=\"15\"/><path d=\"M13 18h22M24 7v22M17 14l-4 4 4 4M31 14l4 4-4 4M20 11l4-4 4 4M20 25l4 4 4-4\"/>'),\n\"Firewall\":ico('<rect x=\"5\" y=\"5\" width=\"38\" height=\"27\" rx=\"1\"/><path d=\"M5 14h38M5 23h38M18 5v9M31 5v9M11 14v9M25 14v9M37 14v9M18 23v9M31 23v9\"/>')};\nvar SLOTS=[\n{id:\"edge\",n:\"Location below the Internet\",x:358,y:95},\n{id:\"mid\",n:\"Middle location\",x:358,y:206},\n{id:\"a\",n:\"Building A location\",x:122,y:145},\n{id:\"link\",n:\"Location between the buildings\",x:358,y:363},\n{id:\"b\",n:\"Building B location\",x:663,y:143}];\nvar pick={},current=null,checked=false,MAX=5;\nfunction correct(id){\n  var v=pick[id];\n  if(id===\"edge\"){return v===\"Router\"||v===\"Firewall\";}\n  if(id===\"mid\"){return (v===\"Router\"||v===\"Firewall\")&&v!==pick.edge;}\n  return v==={a:\"Switch\",link:\"WAP\",b:\"Wireless range extender\"}[id];\n}\nfunction score(){return SLOTS.filter(function(s){return correct(s.id);}).length;}\nfunction drawArt(){\n  function t(x,y,s){return '<text x=\"'+x+'\" y=\"'+y+'\" text-anchor=\"middle\" font-size=\"16\" fill=\"#4a55d6\">'+s+'<\/text>';}\n  function desk(x,y){return '<g fill=\"#3394ff\"><rect x=\"'+x+'\" y=\"'+y+'\" width=\"90\" height=\"58\" rx=\"6\"/><rect x=\"'+(x+36)+'\" y=\"'+(y+57)+'\" width=\"18\" height=\"12\"/><rect x=\"'+(x+22)+'\" y=\"'+(y+68)+'\" width=\"46\" height=\"8\" rx=\"3\"/><rect x=\"'+(x+87)+'\" y=\"'+(y-6)+'\" width=\"34\" height=\"82\" rx=\"5\" stroke=\"#fff\" stroke-width=\"2.5\"/><\/g><rect x=\"'+(x+6)+'\" y=\"'+(y+46)+'\" width=\"78\" height=\"3\" fill=\"#fff\"/><path d=\"M'+(x+95)+' '+(y+6)+'h19M'+(x+95)+' '+(y+15)+'h19M'+(x+95)+' '+(y+24)+'h19\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"'+(x+104)+'\" cy=\"'+(y+58)+'\" r=\"8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\"/>';}\n  function lap(x,y){return '<g fill=\"#3394ff\"><rect x=\"'+(x+12)+'\" y=\"'+y+'\" width=\"80\" height=\"58\" rx=\"6\"/><path d=\"M'+x+' '+(y+61)+'h36q3 5 9 5h14q6 0 9-5h36v3q-3 8-13 8H'+(x+13)+'q-10 0-13-8z\"/><\/g>';}\n  function arrow(d){return '<path d=\"'+d+'\" fill=\"none\" stroke=\"#4630d0\" stroke-width=\"3.5\" marker-end=\"url(#ar)\"/>';}\n  var o='<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0e86e3\"/><stop offset=\".22\" stop-color=\"#2aa0dc\"/><stop offset=\".42\" stop-color=\"#63b2b4\"/><stop offset=\".65\" stop-color=\"#9bab85\"/><stop offset=\"1\" stop-color=\"#bda35a\"/><\/linearGradient><radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#bfe0ff\" stop-opacity=\".75\"/><stop offset=\"1\" stop-color=\"#8fb8e0\" stop-opacity=\"0\"/><\/radialGradient><filter id=\"soft\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"7\"/><\/filter><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"3.2\" markerHeight=\"3.2\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#4630d0\"/><\/marker><\/defs>';\n  o+='<rect width=\"818\" height=\"492\" fill=\"url(#sky)\"/><ellipse cx=\"200\" cy=\"470\" rx=\"220\" ry=\"110\" fill=\"url(#glow)\"/><g filter=\"url(#soft)\" fill=\"#f4fbfd\">';\n  [[150,50,70,36],[245,42,110,48],[345,75,125,62],[450,45,120,50],[560,62,105,46],[640,40,75,30],[270,100,95,34],[520,105,100,32],[400,30,130,34]].forEach(function(c){o+='<ellipse cx=\"'+c[0]+'\" cy=\"'+c[1]+'\" rx=\"'+c[2]+'\" ry=\"'+c[3]+'\" opacity=\".95\"/>';});\n  o+='<\/g><rect x=\"29\" y=\"205\" width=\"285\" height=\"258\" rx=\"10\" fill=\"#fff\" opacity=\".45\"/><rect x=\"502\" y=\"205\" width=\"286\" height=\"258\" rx=\"10\" fill=\"#fff\" opacity=\".45\"/>';\n  o+=desk(45,237)+desk(180,237)+desk(45,362)+desk(180,362)+lap(525,239)+lap(525,365)+lap(662,365);\n  o+='<rect x=\"699\" y=\"251\" width=\"27\" height=\"50\" rx=\"5\" fill=\"#3394ff\"/><rect x=\"702\" y=\"258\" width=\"21\" height=\"33\" fill=\"#6ab2ff\"/><circle cx=\"712.5\" cy=\"296\" r=\"2.6\" fill=\"#fff\"/>';\n  o+=arrow(\"M409 74V92\")+arrow(\"M410 195V204\")+arrow(\"M358 261H327V190H228\")+arrow(\"M45 265H35M45 400H35V213H117\")+arrow(\"M298 265H308M298 400H308V213H228\")+arrow(\"M315 338H494\");\n  o+=t(406,62,\"Internet\")+t(172,340,\"Building A\")+t(646,340,\"Building B\");\n  o+='<rect x=\"2.5\" y=\"2.5\" width=\"813\" height=\"487\" rx=\"8\" fill=\"none\" stroke=\"#1668dd\" stroke-width=\"5\"/>';\n  $(\"art\").innerHTML='<g font-family=\"Arial,Helvetica,sans-serif\">'+o+'<\/g>';\n}\nfunction draw(){\n  SLOTS.forEach(function(s){var b=$(\"s-\"+s.id),v=pick[s.id];\n    b.innerHTML=v?ICON[v]+\"<span>\"+v+\"<\/span>\":'<span class=\"q\">?<\/span>';\n    b.setAttribute(\"aria-label\",s.n+\": \"+(v||\"empty\"));\n    b.className=\"slot\"+(checked?(correct(s.id)?\" good\":\" bad\"):\"\");});\n}\nfunction close(){$(\"modal\").classList.remove(\"show\");current=null;}\nfunction open(s){current=s.id;$(\"m-title\").textContent=s.n;\n  Array.prototype.forEach.call($(\"opts\").children,function(b){b.setAttribute(\"aria-pressed\",pick[s.id]===b.textContent);});\n  $(\"modal\").classList.add(\"show\");$(\"opts\").children[0].focus({preventScroll:true});}\nfunction clearCheck(){checked=false;$(\"pill\").className=\"pill\";$(\"pill\").textContent=\"Not checked\";$(\"fbk\").className=\"fbk\";}\nSLOTS.forEach(function(s){var b=document.createElement(\"button\");b.type=\"button\";b.id=\"s-\"+s.id;\n  b.style.left=(s.x/8.18)+\"%\";b.style.top=(s.y/4.92)+\"%\";b.style.width=(103/8.18)+\"%\";b.style.height=(102/4.92)+\"%\";\n  b.addEventListener(\"click\",function(){open(s);});$(\"net\").appendChild(b);});\nDEV.forEach(function(d){var b=document.createElement(\"button\");b.type=\"button\";b.textContent=d;\n  b.addEventListener(\"click\",function(){var id=current;pick[id]=d;clearCheck();close();draw();$(\"s-\"+id).focus({preventScroll:true});pbqReport(score(),MAX);pbqHeight();});$(\"opts\").appendChild(b);});\n$(\"m-x\").addEventListener(\"click\",close);\n$(\"modal\").addEventListener(\"click\",function(e){if(e.target===this)close();});\ndocument.addEventListener(\"keydown\",function(e){if(e.key===\"Escape\")close();});\n$(\"btn-check\").addEventListener(\"click\",function(){\n  checked=true;close();draw();var s=score(),full=s===MAX;\n  $(\"pill\").className=\"pill\"+(full?\" pass\":(s>0?\" part\":\"\"));$(\"pill\").textContent=s+\" / \"+MAX;\n  $(\"fbk\").className=\"fbk show \"+(full?\"pass\":\"part\");\n  $(\"fbk\").innerHTML=full?\"<b>Correct.<\/b> The <b>router and firewall<\/b> sit at the Internet edge, so traffic is routed and inspected before it reaches the office (either order is accepted). A <b>switch<\/b> in Building A sends each desktop only its own traffic, unlike a hub. A <b>WAP<\/b> wired to that switch covers the 50-foot gap, and a <b>wireless range extender<\/b> repeats its signal inside Building B, where there is no cable.\":\"<b>Not quite.<\/b> Ask three things: what must inspect and route Internet traffic, which wired device keeps desktops from seeing each other\u2019s traffic, and which wireless device can be cabled to Building A while the other only repeats its signal?\";\n  pbqReport(s,MAX);pbqHeight();\n});\n$(\"btn-reset\").addEventListener(\"click\",function(){pick={};clearCheck();close();draw();pbqReport(null,MAX);pbqHeight();});\ndrawArt();draw();\nwindow.addEventListener(\"load\",pbqHeight);window.addEventListener(\"resize\",pbqHeight);setTimeout(pbqHeight,120);\n<\/script>\n\n<script>\n(function(){\nvar exam=false;try{exam=parent.document.body.classList.contains(\"exam-mode\");}catch(e){}\nvar b=document.getElementById(\"btn-show\"),k=document.getElementById(\"key\");\nif(exam){b.style.display=\"none\";return;}\nfunction set(on){k.classList.toggle(\"show\",on);b.textContent=on?\"Hide answer\":\"Show answer\";b.setAttribute(\"aria-expanded\",on);pbqHeight();}\nb.addEventListener(\"click\",function(){var on=!k.classList.contains(\"show\");set(on);if(on){setTimeout(function(){k.scrollIntoView({block:\"nearest\",behavior:\"smooth\"});},150);}});\ndocument.getElementById(\"btn-reset\").addEventListener(\"click\",function(){set(false);});\ndocument.getElementById(\"btn-check\").addEventListener(\"click\",function(){var f=document.getElementById(\"fbk\");if(f.classList.contains(\"part\")){f.insertAdjacentHTML(\"beforeend\",\" Press <b>Show answer<\/b> to see the answer key.\");pbqHeight();}});\n})();\n<\/script>\n<\/body><\/html>\n" }
+,{ type:"embed", id:"dash", kind:"Performance-based", domain:"Network Operations", title:"Network health and device monitoring", height:920, max:3,
+    scenario:["<b>Performance-based question.<\/b> After a recent power outage, users are reporting performance issues accessing the application servers. Wireless users are also reporting intermittent Internet issues.", "<b>Instructions:<\/b> Click on each tab at the top of the screen. Select a widget to view information, then use the drop-down menus to answer the associated questions. If at any time you would like to bring back the initial state of the simulation, please click the <b>Reset All<\/b> button."],
+    html: "<!DOCTYPE html>\n<html lang=\"en\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Network Monitoring Dashboard \u2014 PBQ<\/title>\n<style>\n*{box-sizing:border-box}\nbody{margin:0;background:#eef1f4;color:#1c2430;font:15px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Arial,sans-serif;padding:16px}\n.wrap{max-width:1040px;margin:0 auto}\n.app{position:relative;background:#fff;border:1px solid #c7ced6;border-radius:12px;overflow:hidden;min-height:620px;display:flex;align-items:center}\n.scroll{overflow-x:auto;width:100%}\n.net{position:relative;min-width:700px;aspect-ratio:828/497}\n.net>svg{position:absolute;inset:0;width:100%;height:100%}\n.rtr{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;padding:0}\n.rtr:hover,.rtr:focus-visible{background:rgba(0,117,255,.1);outline:2px solid #0075ff}\n.modal{position:absolute;inset:0;background:rgba(20,35,55,.45);display:none;justify-content:center;align-items:center;padding:12px;z-index:5}\n.modal.show{display:flex}\n.win{display:flex;flex-direction:column;width:100%;max-width:640px;height:590px;background:#fff;border:1.5px solid #0a6fe0;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}\n.win-h{display:flex;justify-content:space-between;align-items:center;background:#0075ff;color:#fff;font-weight:700;padding:10px 18px;font-size:16px}\n.win-h button{background:none;border:2px solid #fff;border-radius:5px;color:#fff;width:26px;height:26px;line-height:1;font-size:13px;cursor:pointer;padding:0}\n.tabs{display:flex;gap:2px;padding:10px 10px 0}\n.tabs button{border:0;background:#eef0f6;color:#7d86a8;font:15px Georgia,\"Times New Roman\",serif;padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer}\n.tabs button[aria-selected=true]{background:#dcdee4;color:#2f6fe0}\n.pane{flex:1;min-height:0;margin:0 10px 10px;display:none}\n.pane.show{display:block}\n.term{height:100%;margin:0;overflow:auto;background:#000;color:#eee;padding:16px 12px;font:12px/1.55 Consolas,\"Cascadia Mono\",Menlo,\"DejaVu Sans Mono\",monospace}\n.cfg{height:100%;overflow:auto;font:15px Georgia,\"Times New Roman\",serif;color:#222}\n.cfg-in{background:#dcdee4;padding:16px 12px 18px}\n.found{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}\n.yn{display:flex;gap:18px;flex:1;min-width:150px;background:#ffbf00;border-radius:5px;padding:8px 12px}\n.yn label{display:flex;align-items:center;gap:6px;cursor:pointer}\nfieldset{border:1px solid #bfc3cc;border-radius:5px;margin:0;padding:6px 10px 14px}\nlegend{font-weight:700;padding:0 10px}\n.row{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}\n.row input,.row select{width:100%;height:34px;border:1px solid #b9c6da;border-radius:5px;background:#fff;color:#111;padding:0 10px;font:14px Tahoma,\"Segoe UI\",sans-serif}\n.good{outline:3px solid #17a34a}\n.bad{outline:3px solid #dc2626}\n.win-f{display:flex;align-items:center;gap:10px;padding:12px;background:#f6f7f9;border-top:1px solid #ddd}\n.win-f button{border:0;border-radius:5px;color:#fff;font:15px Tahoma,\"Segoe UI\",sans-serif;padding:8px 20px;cursor:pointer}\n.b-def{background:#7f8894}.b-save{background:#1e8e3e;margin-left:auto}.b-close{background:#6c757d}\n.note{font-size:13px;color:#116b39;font-weight:700}\n.note.warn{color:#8a5a00}\n.hint{margin:8px 2px 0;color:#5b6673;font-size:12.5px}\n.actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}\n.btn{border:1.5px solid #000;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}\n.btn.primary{background:#0070f0;color:#fff;border-color:#0a4ea8}\n.btn.ghost{background:#fff;color:#2a333d}\n.pill{margin-left:auto;font-weight:800;padding:8px 14px;border-radius:999px;background:#eef2f7;border:1px solid #c7ced6}\n.pill.pass{background:#e9f7ef;color:#116b39;border-color:#9bdcb6}\n.pill.part{background:#fff6e6;color:#8a5a00;border-color:#f0d49a}\n.fbk{margin-top:10px;padding:11px 14px;border-radius:10px;display:none;font-size:13.5px}\n.fbk.show{display:block}\n.fbk.pass{background:#e9f7ef;border:1px solid #9bdcb6;color:#14603a}\n.fbk.part{background:#fff6e6;border:1px solid #f0d49a;color:#7a4e00}\n@media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}.win-f{flex-wrap:wrap;gap:8px;padding:10px 8px}.win-f button{padding:8px 10px;font-size:13px}.note{order:-1;width:100%;font-size:12px;min-height:18px}}\n.dash{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a55dc,#3f6cf5);padding:0 10px 14px;min-height:700px}\n.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding-top:8px}\n.bar [role=tab]{border:1px solid #8aa6ee;border-bottom:0;background:#4268b8;color:#fff;font:700 14px Arial,Helvetica,sans-serif;padding:11px 16px;cursor:pointer;margin-right:-6px}\n.bar [role=tab][aria-selected=true]{background:#1f4fdd;border-color:#1f4fdd}\n.bar .gray{border:1px solid #888;border-radius:20px;background:#555;color:#fff;font:14px Arial,Helvetica,sans-serif;padding:7px 16px;cursor:pointer;margin-bottom:6px}\n.bar .gray:first-of-type{margin-left:auto}\n.view{display:none}.view.show{display:block}\n.board{background:#eeedf0;border-radius:6px;padding:14px;display:grid;gap:14px}\n.w{display:block;width:100%;min-width:0;background:#fff;border:2px solid transparent;border-radius:6px;padding:8px;cursor:pointer;color:#111;font:inherit;text-align:center}\n.w:hover,.w:focus-visible{border-color:#0066ff;box-shadow:0 2px 10px rgba(0,60,180,.25)}\n.w h3{margin:0 0 4px;font:400 13px Arial,Helvetica,sans-serif}\n.w.big h3{font-size:17px;color:#1668c9;margin:4px 0 10px}\n.w svg{display:block;width:100%;height:auto;margin:0 auto}\n.r1{display:grid;grid-template-columns:1fr 4fr;gap:14px}\n.r2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}\n.r3{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n.tw{display:block;overflow-x:auto}\ntable{width:100%;border-collapse:collapse;font:12px Arial,Helvetica,sans-serif;text-align:left;white-space:nowrap}\nth{background:#3f7fc0;color:#fff;padding:4px 6px;text-align:left}\ntd{padding:4px 6px;border-bottom:1px solid #bbb}\n.num{text-align:right}\n.rank{width:22px;color:#fff;text-align:center}\n.dn{color:#1668c9;font-size:14px}\n.qs{padding:16px 6px 0}\n.q-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}\n.q-row label{color:#fff;font:700 17px/1.4 Arial,Helvetica,sans-serif}\n.q-row select{width:100%;height:36px;border-radius:5px;border:1px solid #cbd;background:#fff;color:#111;font:15px Arial,Helvetica,sans-serif;padding:0 8px}\n.q-row select.good,.q-row select.bad{outline-width:4px}\n.q-row select.good{outline-color:#22d36b}.q-row select.bad{outline-color:#ff8a00}\n.win{height:auto;max-height:100%;max-width:760px;font-family:Arial,Helvetica,sans-serif}\n.win.narrow{max-width:440px}\n.win-h{background:#005be8}\n.body{overflow:auto;padding:14px}\n.body svg{display:block;width:100%;height:auto}\n.body table{font-size:13px}\n.flex{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}\n.flex .d{width:180px;margin:0 auto}.flex .tw{flex:1;min-width:0;flex-basis:380px}\n.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;margin-top:8px}\n.leg span:before{content:\"\";display:inline-block;width:11px;height:11px;margin-right:5px;background:var(--c);vertical-align:-1px}\n@media(max-width:640px){.r1,.r2,.r3,.q-row{grid-template-columns:minmax(0,1fr)}.q-row{gap:6px}.dash{min-height:760px}}\n@media(max-width:640px){.w[data-w=pie] svg{max-width:150px}}\n@media(max-width:400px){.dash{padding:0 6px 12px}.bar [role=tab]{flex:1;padding:9px 4px;font-size:12px}.bar .gray,.bar .gray:first-of-type{margin:0;flex:1 1 100%}.board{padding:8px}}\n\n.key{display:none;margin-top:10px;background:#fff;border:2px solid #0070f0;border-radius:10px;padding:12px 14px;font-size:13.5px;overflow-x:auto}\n.key.show{display:block}\n.key h2{margin:0 0 8px;font-size:15px;color:#0a4ea8}\n.key table{width:100%;border-collapse:collapse;font:13px/1.4 inherit;font-family:inherit}\n.key th,.key td{border:1px solid #c7ced6;padding:6px 8px;text-align:left;white-space:normal;color:#1c2430}\n.key th{background:#e8f1fd}\n.key p{margin:9px 0 0}\n@media(max-width:560px){.key table,.key tbody,.key tr,.key td{display:block;width:100%}.key tr:first-child{display:none}.key tr{border:1px solid #c7ced6;border-radius:6px;overflow:hidden;margin-bottom:8px}.key td{border:0;padding:4px 8px}.key td:first-child{background:#e8f1fd;font-weight:700}.key td:before{content:attr(data-l) \": \";font-weight:700}}\n<\/style><\/head>\n<body>\n<div class=\"wrap\">\n  <div class=\"dash\" id=\"dash\">\n    <div class=\"bar\" role=\"tablist\">\n      <button type=\"button\" role=\"tab\" id=\"tab-h\">Network Health<\/button>\n      <button type=\"button\" role=\"tab\" id=\"tab-d\">Device Monitoring<\/button>\n      <button type=\"button\" class=\"gray\" id=\"showq\">Show Question<\/button>\n      <button type=\"button\" class=\"gray\" id=\"btn-reset\">&#8635; Reset All Answers<\/button>\n    <\/div>\n    <div class=\"view\" id=\"v-h\">\n      <div class=\"board\">\n        <div class=\"r1\"><button type=\"button\" class=\"w\" data-w=\"pie\"><\/button><button type=\"button\" class=\"w\" data-w=\"users\"><\/button><\/div>\n        <div class=\"r2\"><button type=\"button\" class=\"w\" data-w=\"ram\"><\/button><button type=\"button\" class=\"w\" data-w=\"cpu\"><\/button><button type=\"button\" class=\"w\" data-w=\"wan\"><\/button><\/div>\n        <button type=\"button\" class=\"w\" data-w=\"uplinks\"><\/button>\n      <\/div>\n      <div class=\"qs\">\n        <div class=\"q-row\"><label for=\"a-wan\">Which WAN station should be preferred for VoIP traffic?<\/label><select id=\"a-wan\" data-ph=\"Select WAN\" data-o=\"WAN 1|WAN 2\"><\/select><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"view\" id=\"v-d\">\n      <div class=\"board\"><div class=\"r3\"><button type=\"button\" class=\"w big\" data-w=\"status\"><\/button><button type=\"button\" class=\"w big\" data-w=\"hosts\"><\/button><\/div><\/div>\n      <div class=\"qs\">\n        <div class=\"q-row\"><label for=\"a-dev\">Which device is experiencing connectivity issues?<\/label><select id=\"a-dev\" data-ph=\"Select Answer\" data-o=\"Router A|Router B|WAP1|WAP2|WirelessController|Switch A|Switch B|DHCP Server|Web Server|APP Server\"><\/select><\/div>\n        <div class=\"q-row\"><label for=\"a-ip\">Which workstation IP is generating the MOST traffic?<\/label><select id=\"a-ip\" data-ph=\"Select Answer\" data-o=\"10.1.99.28|10.1.99.14|10.1.99.10|10.1.99.22|10.1.99.24|206.208.133.10|206.208.133.9|10.1.50.14|10.1.50.13|10.1.59.81|10.1.90.53|10.1.90.55\"><\/select><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"modal\" id=\"modal\" role=\"dialog\" aria-labelledby=\"m-title\">\n      <div class=\"win\" id=\"win\">\n        <div class=\"win-h\"><span id=\"m-title\"><\/span><button type=\"button\" id=\"m-x\" aria-label=\"Close\">&#10006;<\/button><\/div>\n        <div class=\"body\" id=\"m-body\"><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n  <p class=\"hint\">Click a widget to see it larger. Check both tabs: there are three questions.<\/p>\n  <div class=\"actions\">\n    <button type=\"button\" class=\"btn primary\" id=\"btn-check\">Check answer<\/button>\n    <button type=\"button\" class=\"btn ghost\" id=\"btn-show\" aria-expanded=\"false\">Show answer<\/button>\n    <span class=\"pill\" id=\"pill\">Not checked<\/span>\n  <\/div>\n  <div class=\"fbk\" id=\"fbk\"><\/div>\n  <div class=\"key\" id=\"key\"><h2>Answer key<\/h2><table><tr><th>Question<\/th><th>Answer<\/th><\/tr><tr><td data-l=\"Question\">WAN preferred for VoIP traffic<\/td><td data-l=\"Answer\">WAN 2<\/td><\/tr><tr><td data-l=\"Question\">Device with connectivity issues<\/td><td data-l=\"Answer\">Router A<\/td><\/tr><tr><td data-l=\"Question\">Workstation generating the most traffic<\/td><td data-l=\"Answer\">10.1.90.53<\/td><\/tr><\/table><p><b>Why:<\/b> WAN 2 has lower loss, latency and jitter, with no downtime. Router A times out on ping and passes 0 Gbit/s. 10.1.90.53 sent 80.93 Gb; 206.208.133.9 ranks higher but is Router B.<\/p><\/div>\n<\/div>\n\n<script>\nvar PBQ_ID=\"dash\";\nfunction pbqReport(s,m){try{parent.postMessage({type:\"pbq-score\",id:PBQ_ID,score:s,max:m},\"*\");}catch(e){}}\nfunction pbqHeight(){try{parent.postMessage({type:\"pbq-height\",id:PBQ_ID,h:document.body.scrollHeight},\"*\");}catch(e){}}\nfunction $(id){return document.getElementById(id);}\nvar KEY={\"a-wan\":\"WAN 2\",\"a-dev\":\"Router A\",\"a-ip\":\"10.1.90.53\"},MAX=3,checked=false;\nfunction svg(w,h,b,label){return '<svg viewBox=\"0 0 '+w+' '+h+'\" role=\"img\" aria-label=\"'+label+'\" font-family=\"Arial,Helvetica,sans-serif\">'+b+'<\/svg>';}\nfunction tx(x,y,s,o){o=o||{};return '<text x=\"'+x+'\" y=\"'+y+'\" font-size=\"'+(o.s||11)+'\" fill=\"'+(o.c||\"#222\")+'\" text-anchor=\"'+(o.a||\"middle\")+'\"'+(o.r?' transform=\"rotate(-45 '+x+' '+y+')\"':'')+'>'+s+'<\/text>';}\nfunction pt(cx,cy,r,a){a=(a-90)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(2)+\" \"+(cy+r*Math.sin(a)).toFixed(2);}\nfunction wedge(cx,cy,r,a,b,c){return '<path d=\"M'+cx+' '+cy+'L'+pt(cx,cy,r,a)+'A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+pt(cx,cy,r,b)+'z\" fill=\"'+c+'\" stroke=\"#fff\" stroke-width=\"1.5\"/>';}\nvar PIE=[[\"802.11n (2.4 GHz)\",6,195,\"#5b7dbd\"],[\"802.11n (5 GHz)\",195,293,\"#e58d00\"],[\"802.11ac\",293,311,\"#e8500a\"],[\"802.11g\",311,354,\"#e8b80c\"],[\"802.11a\",354,366,\"#00c455\"]];\nfunction legend(l){return '<div class=\"leg\">'+l.map(function(x){return '<span style=\"--c:'+x[1]+'\">'+x[0]+'<\/span>';}).join(\"\")+'<\/div>';}\nfunction pie(){return svg(120,120,PIE.map(function(s){return wedge(60,60,56,s[1],s[2],s[3]);}).join(\"\"),\"Wireless client distribution pie chart. Largest share 802.11n 2.4 GHz, then 802.11n 5 GHz, 802.11g, 802.11ac and 802.11a\");}\nfunction users(){\n  var P=[[0,50],[2.2,53.5],[4.1,44.5],[5.9,39],[7.3,39],[10,0],[12.1,0],[15.9,29],[19.5,47],[20.7,53.5],[21.9,56],[22.5,52],[23.4,47],[24,47]];\n  function X(h){return 34+h*20.5;} function Y(v){return 160-v*2.3;}\n  var o=\"\",v,i,L=[\"2:00 PM\",\"4:00 PM\",\"6:00 PM\",\"8:00 PM\",\"10:00 PM\",\"12:00 AM\",\"2:00 AM\",\"4:00 AM\",\"6:00 AM\",\"8:00 AM\",\"10:00 AM\",\"12:00 PM\",\"2:00 PM\"];\n  for(v=0;v<=60;v+=10){o+='<path d=\"M34 '+Y(v)+'H526\" stroke=\"#ccc\"/>'+tx(22,Y(v)+4,v);}\n  o+='<path d=\"M'+X(0)+' '+Y(0)+P.map(function(p){return \"L\"+X(p[0])+\" \"+Y(p[1]);}).join(\"\")+'L'+X(24)+' '+Y(0)+'z\" fill=\"#2f74bb\"/>';\n  for(i=0;i<L.length;i++){o+=tx(X(i*2),176,L[i],{s:8.5});}\n  return svg(550,184,o,\"Wireless users connected over 24 hours: about 50 at 2 PM, 0 from midnight to 2 AM, peaking at about 56 at noon\");\n}\nfunction bars(vals,max,label){\n  var o=\"\",v,i,H=130;function Y(v){return 10+(max-v)/(max-50)*H;}\n  for(v=50;v<=max;v+=10){o+='<path d=\"M36 '+Y(v)+'H292\" stroke=\"#ccc\"/>'+tx(32,Y(v)+4,v+\"%\",{a:\"end\"});}\n  for(i=0;i<7;i++){var x=54+i*36;o+='<rect x=\"'+(x-5)+'\" y=\"'+Y(vals[i])+'\" width=\"10\" height=\"'+(Y(50)-Y(vals[i]))+'\" fill=\"#377abd\"/>'+tx(x+6,154,\"10/\"+(i+1)+\"/20\",{a:\"end\",r:1,s:10});}\n  return svg(300,184,o,label+\": \"+vals.map(function(v,i){return \"10/\"+(i+1)+\" \"+v+\"%\";}).join(\", \"));\n}\nfunction wan(){\n  var o=\"\",v;function X(v){return 44+v*2.4;}\n  for(v=0;v<=100;v+=20){o+='<path d=\"M'+X(v)+' 14V136\" stroke=\"#ccc\"/>'+tx(X(v),150,v);}\n  o+=tx(36,53,\"WAN2\",{a:\"end\"})+tx(36,107,\"WAN1\",{a:\"end\"})+'<rect x=\"44\" y=\"40\" width=\"240\" height=\"18\" fill=\"#377abd\"/><rect x=\"44\" y=\"94\" width=\"216\" height=\"18\" fill=\"#377abd\"/><rect x=\"260\" y=\"94\" width=\"24\" height=\"18\" fill=\"#e06610\"/>';\n  o+='<rect x=\"95\" y=\"165\" width=\"9\" height=\"9\" fill=\"#377abd\"/>'+tx(108,173,\"Uptime\",{a:\"start\"})+'<rect x=\"165\" y=\"165\" width=\"9\" height=\"9\" fill=\"#e06610\"/>'+tx(178,173,\"Downtime\",{a:\"start\"});\n  return svg(300,184,o,\"WAN health: WAN2 100 percent uptime. WAN1 90 percent uptime and 10 percent downtime\");\n}\nfunction table(head,rows,num){return '<span class=\"tw\"><table><tr>'+head.map(function(h,i){return '<th'+(num&&num[i]?' class=\"num\"':'')+'>'+h+'<\/th>';}).join(\"\")+'<\/tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(num&&num[i]?' class=\"num\"':'')+'>'+c+'<\/td>';}).join(\"\")+'<\/tr>';}).join(\"\")+'<\/table><\/span>';}\nfunction uplinks(){return table([\"Uplink Name\",\"Uplink Speed\",\"Total Usage\",\"Average Throughput\",\"Loss\",\"Average Latency\",\"Jitter\"],[[\"WAN1\",\"10G\",\"26,690GB Up/1,708.4GB Down\",\"353MBs Up/23.42MBs Down\",\"2.51%\",\"24ms\",\"9.5ms\"],[\"WAN2\",\"1G\",\"930GB Up/138GB Down\",\"12.21MBs Up/1.82MBs Down\",\"0.01%\",\"11ms\",\"3.9ms\"]]);}\nvar ST=[[\"Alert (3)\",\"#e87f00\"],[\"Up (8)\",\"#00c455\"],[\"Warning (2)\",\"#e8aa00\"],[\"Down (1)\",\"#f03200\"]];\nfunction donut(){\n  var u=360/14,seg=[[0,3,\"#e87f00\"],[3,5,\"#e8aa00\"],[5,13,\"#00c455\"],[13,14,\"#f03200\"]],o=\"\";\n  seg.forEach(function(s){o+=wedge(80,80,76,s[0]*u,s[1]*u,s[2]);});\n  o+='<circle cx=\"80\" cy=\"80\" r=\"46\" fill=\"#fff\"/>';\n  seg.forEach(function(s){var p=pt(80,80,61,(s[0]+s[1])/2*u).split(\" \");o+=tx(+p[0],+p[1]+4,s[1]-s[0],{s:12});});\n  return svg(160,160,o,\"Device status: 3 alert, 8 up, 2 warning, 1 down\");\n}\nvar PLUG='<svg width=\"18\" height=\"14\" viewBox=\"0 0 18 14\" style=\"width:18px\" role=\"img\" aria-label=\"Connected\"><path d=\"M1 1h16v8h-3v2h-2v2H6v-2H4V9H1z\" fill=\"#3a8f16\"/><\/svg>';\nfunction devices(){return table([\"Status\",\"Device Name\",\"IP Address\",\"Ping Time\",\"Total Traffic\"],[[\"Switch A\",\"10.1.99.22\",\"30msec\",\"1Gbit/s\",PLUG],[\"Switch B\",\"10.1.99.24\",\"21msec\",\"100Mbit/s\"],[\"WAP1\",\"10.1.99.14\",\"52msec\",\"90Mbit/s\"],[\"WAP2\",\"10.1.99.28\",\"16msec\",\"100Mbit/s\"],[\"Router A\",\"206.208.133.10\",\"Request timed out\",\"0Gbit/s\"],[\"Router B\",\"206.208.133.9\",\"40msec\",\"1Gbit/s\"],[\"WirelessController\",\"10.1.99.10\",\"17msec\",\"10Gbit/s\"]].map(function(r){return [r[4]||\"\",'<span class=\"dn\">'+r[0]+'<\/span>',r[1],r[2],r[3]];}));}\nfunction hosts(){var c=[\"#e8450a\",\"#e86400\",\"#e88a00\",\"#e8b40c\",\"#00c455\",\"#00b09a\",\"#0a8fe0\",\"#0066e0\",\"#2f55f0\",\"#6a10e8\"];\n  var rows=[[\"206.208.133.9\",\"8.73 Mp\",\"77\",\"104.69 Gb\"],[\"10.1.90.53\",\"13.45 Mp\",\"10\",\"80.93 Gb\"],[\"10.1.90.55\",\"12.41 Mp\",\"7\",\"74.68 Gb\"],[\"10.1.59.81\",\"259.42 kp\",\"23\",\"3.01 Gb\"],[\"10.1.99.22\",\"182.53 kp\",\"2\",\"2.08 Gb\"],[\"10.1.99.14\",\"433.96 kp\",\"11\",\"2.08 Gb\"],[\"10.1.99.28\",\"164.84 kp\",\"1\",\"1.79 Gb\"],[\"10.1.99.10\",\"840.56 kp\",\"180\",\"1.70 Gb\"],[\"10.1.99.24\",\"135.64 kp\",\"2\",\"1.54 Gb\"],[\"10.1.99.60\",\"133.33 kp\",\"1\",\"1.51 Gb\"]];\n  return '<span class=\"tw\"><table><tr><th><\/th><th>SRC Host<\/th><th class=\"num\">Pkts<\/th><th class=\"num\">Flows<\/th><th class=\"num\">Bits<\/th><\/tr>'+rows.map(function(r,i){return '<tr><td class=\"rank\" style=\"background:'+c[i]+'\">'+(i+1)+'<\/td><td>'+r[0]+'<\/td><td class=\"num\">'+r[1]+'<\/td><td class=\"num\">'+r[2]+'<\/td><td class=\"num\">'+r[3]+'<\/td><\/tr>';}).join(\"\")+'<\/table><\/span>';}\nvar W={\npie:{t:\"Wireless Client Distribution\",small:pie,big:function(){return '<div style=\"max-width:280px;margin:auto\">'+pie()+'<\/div>'+legend(PIE.map(function(s){return [s[0],s[3]];}));},n:1},\nusers:{t:\"Wireless Users Connected - 24 Hours\",small:users,big:function(){return users()+legend([[\"Wireless Users\",\"#2f74bb\"]]);}},\nram:{t:\"RAM Usage\",small:function(){return bars([80,85,82,80,77,79,76],90,\"RAM usage\");}},\ncpu:{t:\"Processor Usage\",small:function(){return bars([73,74,77,72,80,69,62],80,\"Processor usage\");}},\nwan:{t:\"WAN Health\",small:wan},\nuplinks:{t:\"WAN Uplinks\",small:uplinks,bare:1},\nstatus:{t:\"Device Status\",small:function(){return '<span style=\"display:flex;align-items:center;justify-content:center;gap:18px\"><span style=\"display:block;width:190px;max-width:60%\">'+donut()+'<\/span><span class=\"leg\" style=\"flex-direction:column;align-items:flex-start;margin:0\">'+ST.map(function(x){return '<span style=\"--c:'+x[1]+'\">'+x[0]+'<\/span>';}).join(\"\")+'<\/span><\/span>';},big:function(){return '<div class=\"flex\"><div class=\"d\">'+donut()+legend(ST)+'<\/div>'+devices()+'<\/div>';}},\nhosts:{t:\"Top Hosts\",small:hosts,narrow:1}};\nfunction close(){$(\"modal\").classList.remove(\"show\");}\nfunction modal(title,html,narrow){$(\"m-title\").textContent=title;$(\"m-body\").innerHTML=html;$(\"win\").className=\"win\"+(narrow?\" narrow\":\"\");$(\"modal\").classList.add(\"show\");$(\"m-body\").scrollTop=0;}\nfunction tab(k){[\"h\",\"d\"].forEach(function(n){$(\"tab-\"+n).setAttribute(\"aria-selected\",n===k);$(\"v-\"+n).classList.toggle(\"show\",n===k);});close();pbqHeight();}\nArray.prototype.forEach.call(document.querySelectorAll(\".w\"),function(b){var w=W[b.dataset.w];\n  b.innerHTML=(w.bare?\"\":\"<h3>\"+w.t+\"<\/h3>\")+w.small();b.setAttribute(\"aria-label\",\"Open \"+w.t);\n  b.addEventListener(\"click\",function(){modal(w.t,(w.big||w.small)(),w.narrow||w.n);});});\nvar SEL=Object.keys(KEY);\nSEL.forEach(function(id){var s=$(id);s.innerHTML='<option value=\"\">'+s.dataset.ph+'<\/option>'+s.dataset.o.split(\"|\").map(function(o){return '<option>'+o+'<\/option>';}).join(\"\");\n  s.addEventListener(\"change\",function(){clearCheck();var any=SEL.some(function(i){return $(i).value;});pbqReport(any?score():null,MAX);});});\nfunction score(){return SEL.filter(function(i){return $(i).value===KEY[i];}).length;}\nfunction clearCheck(){checked=false;$(\"pill\").className=\"pill\";$(\"pill\").textContent=\"Not checked\";$(\"fbk\").className=\"fbk\";SEL.forEach(function(i){$(i).classList.remove(\"good\",\"bad\");});pbqHeight();}\n$(\"tab-h\").addEventListener(\"click\",function(){tab(\"h\");});$(\"tab-d\").addEventListener(\"click\",function(){tab(\"d\");});\n$(\"m-x\").addEventListener(\"click\",close);$(\"modal\").addEventListener(\"click\",function(e){if(e.target===this)close();});\ndocument.addEventListener(\"keydown\",function(e){if(e.key===\"Escape\")close();});\n$(\"showq\").addEventListener(\"click\",function(){modal(\"Question\",'<p style=\"margin:0 0 10px\">After a recent power outage, users are reporting performance issues accessing the application servers. Wireless users are also reporting intermittent Internet issues.<\/p><p style=\"margin:0\">Click on each tab at the top of the screen. Select a widget to view information, then use the drop-down menus to answer the associated questions.<\/p>',1);});\n$(\"btn-check\").addEventListener(\"click\",function(){\n  checked=true;close();var s=score(),full=s===MAX;\n  SEL.forEach(function(i){$(i).classList.remove(\"good\",\"bad\");$(i).classList.add($(i).value===KEY[i]?\"good\":\"bad\");});\n  $(\"pill\").className=\"pill\"+(full?\" pass\":(s>0?\" part\":\"\"));$(\"pill\").textContent=s+\" / \"+MAX;\n  $(\"fbk\").className=\"fbk show \"+(full?\"pass\":\"part\");\n  $(\"fbk\").innerHTML=full?\"<b>Correct.<\/b> <b>WAN 2<\/b> suits VoIP: lower loss (0.01% vs 2.51%), latency (11 ms vs 24 ms) and jitter (3.9 ms vs 9.5 ms), with no downtime. <b>Router A<\/b> times out on ping and passes 0 Gbit/s. <b>10.1.90.53<\/b> sent the most data of any workstation (80.93 Gb); 206.208.133.9 ranks higher, but it is Router B.\":\"<b>Not quite.<\/b> \"+s+\" of 3 correct. Check both tabs. For voice, compare loss, latency and jitter rather than speed. Open <b>Device Status<\/b> for ping results, and make sure the top talker you pick is a workstation, not a network device.\";\n  pbqReport(s,MAX);pbqHeight();\n});\n$(\"btn-reset\").addEventListener(\"click\",function(){SEL.forEach(function(i){$(i).value=\"\";});clearCheck();close();pbqReport(null,MAX);});\ntab(\"h\");\nwindow.addEventListener(\"load\",pbqHeight);window.addEventListener(\"resize\",pbqHeight);setTimeout(pbqHeight,120);\n<\/script>\n\n<script>\n(function(){\nvar exam=false;try{exam=parent.document.body.classList.contains(\"exam-mode\");}catch(e){}\nvar b=document.getElementById(\"btn-show\"),k=document.getElementById(\"key\");\nif(exam){b.style.display=\"none\";return;}\nfunction set(on){k.classList.toggle(\"show\",on);b.textContent=on?\"Hide answer\":\"Show answer\";b.setAttribute(\"aria-expanded\",on);pbqHeight();}\nb.addEventListener(\"click\",function(){var on=!k.classList.contains(\"show\");set(on);if(on){setTimeout(function(){k.scrollIntoView({block:\"nearest\",behavior:\"smooth\"});},150);}});\ndocument.getElementById(\"btn-reset\").addEventListener(\"click\",function(){set(false);});\ndocument.getElementById(\"btn-check\").addEventListener(\"click\",function(){var f=document.getElementById(\"fbk\");if(f.classList.contains(\"part\")){f.insertAdjacentHTML(\"beforeend\",\" Press <b>Show answer<\/b> to see the answer key.\");pbqHeight();}});\n})();\n<\/script>\n<\/body><\/html>\n" }
+];
+
+/* ============================================================
+   TYPE: table (Q1)
+============================================================ */
+function bodyTable(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.caption, "Select the vulnerability type and remediation for each payload.");
+  const wrap = el("div", "table-wrap");
+  const table = el("table", "pbq");
+  const thead = el("thead"); thead.innerHTML = "<tr><th>Payloads</th><th>Vulnerability Type</th><th>Remediation</th></tr>"; table.appendChild(thead);
+  const tbody = el("tbody");
+
+  q.rows.forEach((row, i) => {
+    const tr = el("tr");
+    const td0 = el("td", "payload"); td0.appendChild(el("code", null, row.payload));
+
+    const td1 = el("td");
+    const s1 = makeSelect(q.vulnOptions, st.rows[i].vuln, v => { st.rows[i].vuln = v; clearFeedback(); }, `Vulnerability type for payload ${i + 1}`);
+    td1.appendChild(s1);
+
+    const td2 = el("td");
+    const s2 = makeSelect(q.remedOptions, st.rows[i].remed, v => { st.rows[i].remed = v; clearFeedback(); }, `Remediation for payload ${i + 1}`);
+    td2.appendChild(s2);
+    const fb = el("div", "row-fb");
+    td2.appendChild(fb);
+
+    tr.append(td0, td1, td2); tbody.appendChild(tr);
+  });
+  table.appendChild(tbody); wrap.appendChild(table); sec.appendChild(wrap);
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisHtml = "<ul>" + q.rows.map(r => `<li><strong>${r.payload.replace(/</g, "&lt;")}</strong> — ${r.vuln}, remediated with: ${r.remed}. ${r.why}</li>`).join("") + "</ul>";
+  const analysisBox = buildAnalysis(analysisHtml);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function clearFeedback() {
+    sec.querySelectorAll(".cell-select").forEach(s => s.classList.remove("correct", "wrong"));
+    sec.querySelectorAll(".row-fb").forEach(f => { f.textContent = ""; f.className = "row-fb"; });
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+  }
+
+  function doSubmit() {
+    let points = 0; const total = q.rows.length * 2;
+    [...tbody.children].forEach((tr, i) => {
+      const s1 = tr.children[1].querySelector("select");
+      const s2 = tr.children[2].querySelector("select");
+      const fb = tr.children[2].querySelector(".row-fb");
+      const vOk = s1.value === q.rows[i].vuln, rOk = s2.value === q.rows[i].remed;
+      s1.classList.remove("correct", "wrong"); s1.classList.add(vOk ? "correct" : "wrong");
+      s2.classList.remove("correct", "wrong"); s2.classList.add(rOk ? "correct" : "wrong");
+      if (vOk) points++; if (rOk) points++;
+      fb.textContent = (vOk && rOk) ? "Correct" : "Check this row";
+      fb.className = "row-fb " + ((vOk && rOk) ? "good" : "bad");
+    });
+    setPill(pill, points, total);
+    analysisBox.classList.add("show");
+  }
+
+  function doShow() {
+    q.rows.forEach((row, i) => {
+      st.rows[i] = { vuln: row.vuln, remed: row.remed };
+      const tr = tbody.children[i];
+      tr.children[1].querySelector("select").value = row.vuln;
+      tr.children[2].querySelector("select").value = row.remed;
+    });
+    doSubmit();
+  }
+
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
+   TYPE: match — task-to-tool table
+============================================================ */
+function bodyMatch(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.title, "Select the single most appropriate tool for each task.");
+  const wrap = el("div", "table-wrap");
+  const table = el("table", "pbq");
+  const thead = el("thead"); thead.innerHTML = "<tr><th>Task</th><th>Tool</th></tr>"; table.appendChild(thead);
+  const tbody = el("tbody");
+  q.rows.forEach((row, i) => {
+    const tr = el("tr");
+    const td0 = el("td"); td0.innerHTML = row.task;
+    const td1 = el("td");
+    const s = makeSelect(q.options, st.ans[i] || "", v => { st.ans[i] = v; clearFeedback(); }, "Tool for task " + (i + 1));
+    td1.appendChild(s); const fb = el("div", "row-fb"); td1.appendChild(fb);
+    tr.append(td0, td1); tbody.appendChild(tr);
+  });
+  table.appendChild(tbody); wrap.appendChild(table); sec.appendChild(wrap);
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisHtml = "<ul>" + q.rows.map(r => `<li><strong>${r.answer}</strong> — ${r.why}</li>`).join("") + "</ul>";
+  const analysisBox = buildAnalysis(analysisHtml); sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+  function clearFeedback() { sec.querySelectorAll(".cell-select").forEach(s => s.classList.remove("correct", "wrong")); sec.querySelectorAll(".row-fb").forEach(f => { f.textContent = ""; f.className = "row-fb"; }); pill.classList.remove("show", "full", "partial"); analysisBox.classList.remove("show"); }
+  function doSubmit() {
+    let pts = 0;
+    [...tbody.children].forEach((tr, i) => {
+      const s = tr.children[1].querySelector("select"), fb = tr.children[1].querySelector(".row-fb");
+      const ok = s.value === q.rows[i].answer;
+      s.classList.remove("correct", "wrong"); s.classList.add(ok ? "correct" : "wrong");
+      if (ok) pts++; fb.textContent = ok ? "Correct" : "Incorrect"; fb.className = "row-fb " + (ok ? "good" : "bad");
+    });
+    setPill(pill, pts, q.rows.length); analysisBox.classList.add("show");
+  }
+  function doShow() { q.rows.forEach((r, i) => { st.ans[i] = r.answer; tbody.children[i].children[1].querySelector("select").value = r.answer; }); doSubmit(); }
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
+   TYPE: multi (Q3) — tabbed output + findings tied to each tab
+============================================================ */
+function blockResult(b, ans) {
+  if (b.kind === "radio") return { points: ans === b.answer ? 1 : 0, total: 1 };
+  if (b.kind === "checks") {
+    const sel = ans || [];
+    const good = sel.filter(x => b.answers.includes(x)).length, bad = sel.length - good;
+    return { points: Math.max(0, good - bad), total: b.answers.length };
+  }
+  const sel = ans || [];
+  return { points: b.items.filter((it, i) => sel[i] === it.answer).length, total: b.items.length };
+}
+
+function bodyMulti(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.title, "Review each output tab, then answer its findings below.");
+
+  const panel = el("div", "term-panel");
+  const tabs = el("div", "term-tabs");
+  q.outputs.forEach((o, i) => {
+    const b = el("button", "term-tab" + (i === st.tab ? " active" : ""), o.label); b.type = "button";
+    b.addEventListener("click", () => { st.tab = i; rerender(); });
+    tabs.appendChild(b);
+  });
+  panel.appendChild(tabs);
+  const body = el("div", "term-body");
+  const pre = el("pre", null, q.outputs[st.tab].text);
+  body.appendChild(pre);
+  panel.appendChild(body);
+  sec.appendChild(panel);
+
+  const findingsWrap = el("div");
+  sec.appendChild(findingsWrap);
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisHtml = "<ul>" + q.blocks.map(b => `<li>${(b.why || (b.items ? b.items.map(it => it.why).join(" ") : ""))}</li>`).join("") + "</ul>";
+  const analysisBox = buildAnalysis(analysisHtml);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function rerender() {
+    [...tabs.children].forEach((btn, i) => btn.classList.toggle("active", i === st.tab));
+    pre.textContent = q.outputs[st.tab].text;
+    renderFindings();
+  }
+
+  function renderFindings() {
+    findingsWrap.innerHTML = "";
+    const grid = el("div", "answer-grid");
+    q.blocks.forEach((b, bi) => {
+      if (b.output !== st.tab) return;
+      if (b.kind === "radio" || b.kind === "checks") {
+        const multi = b.kind === "checks";
+        const box = el("div", "qbox" + (multi ? " actions-box" : ""));
+        const lab = el("label"); lab.innerHTML = b.header; box.appendChild(lab);
+        if (b.context) { const c = el("div", "sub"); c.innerHTML = b.context; c.style.marginBottom = "10px"; box.appendChild(c); }
+        if (!multi) {
+          const sel = st.ans[bi];
+          b.options.forEach(opt => {
+            const lbl = el("label", "chk");
+            const inp = document.createElement("input"); inp.type = "radio"; inp.name = "b" + bi; inp.value = opt; inp.checked = sel === opt;
+            inp.addEventListener("change", () => { st.ans[bi] = opt; clearFeedback(); });
+            const span = el("span", null, opt);
+            const badge = el("span", "badge");
+            if (st.checked) { const ok = opt === b.answer; if (inp.checked) { badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; } }
+            lbl.append(inp, span, badge);
+            box.appendChild(lbl);
+          });
+        } else {
+          if (b.prompt) { const p = el("div"); p.innerHTML = b.prompt; p.style.marginBottom = "8px"; p.style.fontSize = "13px"; p.style.color = "var(--text-dim)"; box.appendChild(p); }
+          const list = el("div", "chk-list");
+          const sel = st.ans[bi] || [];
+          b.options.forEach(opt => {
+            const lbl = el("label", "chk");
+            const inp = document.createElement("input"); inp.type = "checkbox"; inp.value = opt; inp.checked = sel.includes(opt);
+            inp.addEventListener("change", () => { st.ans[bi] = [...list.querySelectorAll("input:checked")].map(x => x.value); clearFeedback(); });
+            const span = el("span", null, opt);
+            const badge = el("span", "badge");
+            if (st.checked && inp.checked) { const ok = b.answers.includes(opt); badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+            lbl.append(inp, span, badge);
+            list.appendChild(lbl);
+          });
+          box.appendChild(list);
+        }
+        grid.appendChild(box);
+      } else {
+        const box = el("div", "qbox actions-box");
+        const lab = el("label"); lab.innerHTML = b.header; box.appendChild(lab);
+        b.items.forEach((it, ii) => {
+          const row = el("div"); row.style.marginBottom = "10px";
+          const l2 = el("label"); l2.style.fontWeight = "400"; l2.style.fontSize = "12.5px"; l2.textContent = it.prompt;
+          row.appendChild(l2);
+          const sel = makeSelect(it.options, (st.ans[bi] || [])[ii] || "", v => { st.ans[bi] = st.ans[bi] || []; st.ans[bi][ii] = v; clearFeedback(); }, it.prompt);
+          if (st.checked) sel.classList.add(sel.value === it.answer ? "correct" : "wrong");
+          row.appendChild(sel);
+          box.appendChild(row);
+        });
+        grid.appendChild(box);
+      }
+    });
+    findingsWrap.appendChild(grid);
+  }
+  renderFindings();
+
+  function clearFeedback() {
+    st.checked = false;
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+    renderFindings();
+  }
+
+  function doSubmit() {
+    let points = 0, total = 0;
+    q.blocks.forEach((b, bi) => { const r = blockResult(b, st.ans[bi]); points += r.points; total += r.total; });
+    st.checked = true;
+    renderFindings();
+    setPill(pill, points, total);
+    analysisBox.classList.add("show");
+  }
+
+  function doShow() {
+    q.blocks.forEach((b, bi) => {
+      if (b.kind === "radio") st.ans[bi] = b.answer;
+      else if (b.kind === "checks") st.ans[bi] = b.answers.slice();
+      else st.ans[bi] = b.items.map(it => it.answer);
+    });
+    doSubmit();
+  }
+
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
+   TYPE: sim (Q4) — network diagram + Nmap + vuln/remediation tabs
+============================================================ */
+const SIM_ICONS = {
+  fw: '<svg viewBox="0 0 64 48" width="60" height="44" aria-hidden="true"><rect x="2" y="2" width="60" height="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 17h60M2 32h60M22 2v15M42 2v15M12 17v15M32 17v15M52 17v15M22 32v14M42 32v14" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+  pc: '<svg viewBox="0 0 64 44" width="56" height="38" aria-hidden="true"><rect x="10" y="3" width="44" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 40h58l-5-7H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
+  srv: '<svg viewBox="0 0 40 52" width="38" height="50" aria-hidden="true"><rect x="3" y="2" width="34" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 14h22M9 22h22" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="38" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>'
+};
+
+function bodySim(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.title, "Click the WAF and each server to review its Nmap scan, then answer below.");
+
+  const grid = el("div", "simgrid");
+  const left = el("div");
+  const net = el("div", "net");
+  const ws = el("div", "ws"); ws.innerHTML = SIM_ICONS.pc; ws.appendChild(el("span", null, q.sourceLabel || "PENTESTER WORKSTATION")); net.appendChild(ws);
+  net.appendChild(el("div", "down", "↓"));
+  const zones = el("div", "zones"); zones.style.gridTemplateColumns = "1fr";
+  const z2 = el("div", "zone prod"); z2.appendChild(el("h4", null, q.zoneLabel || "SCANNED HOSTS"));
+  const nodes = el("div", "nodes"); nodes.style.flexWrap = "wrap";
+  Object.keys(q.nodes).forEach((k, i) => { if (i) nodes.append(el("span", "arrow", "·")); nodes.append(simNode(q, st, k)); });
+  z2.appendChild(nodes); zones.append(z2);
+  net.appendChild(zones);
+  net.appendChild(el("div", "hint", "Click the WAF and each server to review its Nmap scan."));
+  left.appendChild(net);
+
+  const nmapWrap = el("div");
+  left.appendChild(nmapWrap);
+  renderNmap();
+
+  const right = el("div", "simright");
+  const tabs = el("div", "term-tabs");
+  [["vuln", "Vulnerability"], ["rem", "Remediation"]].forEach(([id, label]) => {
+    const b = el("button", "term-tab" + (st.tab === id ? " active" : ""), label); b.type = "button";
+    b.addEventListener("click", () => { st.tab = id; rerenderTab(); });
+    tabs.appendChild(b);
+  });
+  const qboxWrap = el("div"); qboxWrap.style.background = "var(--panel)"; qboxWrap.style.border = "1px solid var(--border)"; qboxWrap.style.borderTop = "0"; qboxWrap.style.borderRadius = "0 0 12px 12px"; qboxWrap.style.padding = "16px";
+  right.append(tabs, qboxWrap);
+  renderQbox();
+
+  grid.append(left, right);
+  sec.appendChild(grid);
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisBox = buildAnalysis(q.explain);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function renderNmap() {
+    nmapWrap.innerHTML = "";
+    if (!st.open) return;
+    const n = q.nodes[st.open];
+    const box = el("div", "nmap");
+    const h = el("div", "nh2"); h.appendChild(el("span", null, n.title));
+    const x = el("button", null, "✕"); x.type = "button";
+    x.addEventListener("click", () => { st.open = null; renderNmap(); });
+    h.appendChild(x);
+    const pre = el("pre", null, n.text);
+    box.append(h, pre); nmapWrap.appendChild(box);
+  }
+
+  function rerenderTab() {
+    [...tabs.children].forEach((b, i) => b.classList.toggle("active", (i === 0 ? "vuln" : "rem") === st.tab));
+    renderQbox();
+  }
+
+  function renderQbox() {
+    qboxWrap.innerHTML = "";
+    const spec = q[st.tab];
+    const multi = st.tab === "rem";
+    const h3 = el("div"); h3.style.fontFamily = "'Space Grotesk',sans-serif"; h3.style.fontWeight = "600"; h3.style.fontSize = "13.5px"; h3.style.marginBottom = "10px"; h3.innerHTML = spec.prompt;
+    qboxWrap.appendChild(h3);
+    const list = el("div", "chk-list");
+    spec.options.forEach(opt => {
+      const lbl = el("label", "chk");
+      const inp = document.createElement("input"); inp.type = multi ? "checkbox" : "radio"; inp.name = "sim-" + st.tab; inp.value = opt;
+      inp.checked = multi ? st.ans.rem.includes(opt) : st.ans.vuln === opt;
+      inp.addEventListener("change", () => {
+        if (multi) st.ans.rem = [...list.querySelectorAll("input:checked")].map(x => x.value);
+        else st.ans.vuln = opt;
+        clearFeedback();
+      });
+      const span = el("span", null, opt);
+      const badge = el("span", "badge");
+      if (st.checked && inp.checked) { const ok = multi ? spec.answers.includes(opt) : opt === spec.answer; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+      lbl.append(inp, span, badge);
+      list.appendChild(lbl);
+    });
+    qboxWrap.appendChild(list);
+  }
+
+  function clearFeedback() {
+    st.checked = false;
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+    renderQbox();
+  }
+
+  function doSubmit() {
+    const vPts = st.ans.vuln === q.vuln.answer ? 1 : 0;
+    const good = st.ans.rem.filter(x => q.rem.answers.includes(x)).length, bad = st.ans.rem.length - good;
+    const rPts = Math.max(0, good - bad);
+    st.checked = true;
+    renderQbox();
+    setPill(pill, vPts + rPts, 1 + q.rem.answers.length);
+    analysisBox.classList.add("show");
+  }
+
+  function doShow() { st.ans = { vuln: q.vuln.answer, rem: q.rem.answers.slice() }; doSubmit(); }
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+function simNode(q, st, key) {
+  const n = q.nodes[key];
+  const b = el("button", "node" + (st.open === key ? " active" : "")); b.type = "button"; b.dataset.node = key;
+  const ico = el("span", "ico"); ico.innerHTML = SIM_ICONS[n.icon]; b.appendChild(ico);
+  b.appendChild(el("span", "nn", n.name)); b.appendChild(el("span", "nh", n.host));
+  b.addEventListener("click", () => { st.open = st.open === key ? null : key; renderQuestion(); });
+  return b;
+}
+
+/* ============================================================
+   TYPE: hotspot (Q5) — robots.txt + tool selection
+============================================================ */
+function bodyHotspot(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.title, "Select the entries to remove and the tool to use next.");
+
+  const grid = el("div", "simgrid");
+  const left = el("div", "hotpanel");
+  const bar = el("div", "urlbar");
+  bar.appendChild(el("span", "nav-dots", "‹ › ↻")); bar.appendChild(el("div", "url", q.url)); left.appendChild(bar);
+  const pr = el("div", "hotprompt"); pr.appendChild(el("span", null, q.listPrompt));
+  const cnt = el("span", "cnt"); pr.appendChild(cnt); left.appendChild(pr);
+  const list = el("div", "robots"); left.appendChild(list);
+
+  const right = el("div");
+  const rsec = el("div"); rsec.style.background = "var(--panel)"; rsec.style.border = "1px solid var(--border)"; rsec.style.borderRadius = "12px"; rsec.style.padding = "16px 18px";
+  const rh = el("div"); rh.style.fontFamily = "'Space Grotesk',sans-serif"; rh.style.fontWeight = "600"; rh.style.fontSize = "13.5px"; rh.style.marginBottom = "4px"; rh.textContent = q.tool.header;
+  const rp = el("div"); rp.style.fontSize = "12.5px"; rp.style.color = "var(--text-dim)"; rp.style.marginBottom = "10px"; rp.textContent = q.tool.prompt;
+  const toolList = el("div", "chk-list");
+  rsec.append(rh, rp, toolList);
+  right.appendChild(rsec);
+  grid.append(left, right);
+  sec.appendChild(grid);
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisBox = buildAnalysis(q.explain);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function renderList() {
+    list.innerHTML = "";
+    cnt.textContent = `Selected: ${st.sel.length} / ${q.remove.length}`;
+    q.lines.forEach((t, i) => {
+      const lab = el("label", "rline");
+      const inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = st.sel.includes(i); inp.value = i;
+      inp.addEventListener("change", () => {
+        st.sel = [...list.querySelectorAll("input:checked")].map(x => +x.value);
+        cnt.textContent = `Selected: ${st.sel.length} / ${q.remove.length}`;
+        clearFeedback();
+      });
+      lab.append(el("span", "rn", String(i + 1)), inp, el("span", "rt", t));
+      if (st.checked) {
+        const should = q.remove.includes(i), chosen = st.sel.includes(i);
+        if (chosen) lab.classList.add(should ? "good" : "bad");
+        else if (should) { lab.classList.add("missed"); lab.appendChild(el("span", "rnote", "should be removed")); }
+      }
+      list.appendChild(lab);
+    });
+  }
+
+  function renderTool() {
+    toolList.innerHTML = "";
+    q.tool.options.forEach(opt => {
+      const lab = el("label", "chk");
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = "hot-tool"; inp.value = opt; inp.checked = st.tool === opt;
+      inp.addEventListener("change", () => { st.tool = opt; clearFeedback(); });
+      const span = el("span", null, opt);
+      const badge = el("span", "badge");
+      if (st.checked && inp.checked) { const ok = opt === q.tool.answer; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+      lab.append(inp, span, badge);
+      toolList.appendChild(lab);
+    });
+  }
+
+  renderList(); renderTool();
+
+  function clearFeedback() {
+    st.checked = false;
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+    renderList(); renderTool();
+  }
+
+  function doSubmit() {
+    const good = st.sel.filter(i => q.remove.includes(i)).length, bad = st.sel.length - good;
+    const lPts = Math.max(0, good - bad), tPts = st.tool === q.tool.answer ? 1 : 0;
+    st.checked = true;
+    renderList(); renderTool();
+    setPill(pill, lPts + tPts, q.remove.length + 1);
+    analysisBox.classList.add("show");
+  }
+
+  function doShow() { st.sel = q.remove.slice(); st.tool = q.tool.answer; doSubmit(); }
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
+   TYPE: recon2 (Q6) — Part 1 / Part 2 tabs
+============================================================ */
+function bodyRecon(q, st, stage) {
+  const sec = el("div", "section");
+  sectionHead(sec, q.title, "Work through Part 1, then Part 2.");
+
+  const tabs = el("div", "term-tabs");
+  ["Part 1", "Part 2"].forEach((label, i) => {
+    const b = el("button", "term-tab" + (st.tab === i ? " active" : ""), label); b.type = "button";
+    b.addEventListener("click", () => { st.tab = i; rerender(); });
+    tabs.appendChild(b);
+  });
+  sec.appendChild(tabs);
+
+  const partWrap = el("div"); partWrap.style.border = "1px solid var(--border)"; partWrap.style.borderTop = "0";
+  partWrap.style.borderRadius = "0 0 12px 12px"; partWrap.style.background = "var(--panel)"; partWrap.style.padding = "16px"; partWrap.style.marginBottom = "4px";
+  sec.appendChild(partWrap);
+  renderPart();
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisHtml = `<p><strong>Part 1:</strong> ${q.part1.why}</p><p><strong>Escalation:</strong> ${q.part2.escWhy}</p><p><strong>Remediation:</strong> ${q.part2.remWhy}</p>`;
+  const analysisBox = buildAnalysis(analysisHtml);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function rerender() {
+    [...tabs.children].forEach((b, i) => b.classList.toggle("active", i === st.tab));
+    renderPart();
+  }
+
+  function renderPart() {
+    partWrap.innerHTML = "";
+    if (st.tab === 0) {
+      const panel = el("div", "term-panel"); panel.style.marginBottom = "18px";
+      const rh = el("div"); rh.style.background = "#0d6efd"; rh.style.color = "#fff"; rh.style.padding = "10px 16px"; rh.style.fontWeight = "650"; rh.style.fontSize = ".9rem"; rh.textContent = q.part1.label;
+      const body = el("div", "term-body"); body.appendChild(el("pre", null, q.part1.terminal));
+      panel.append(rh, body); partWrap.appendChild(panel);
+
+      const box = el("div"); box.style.marginTop = "12px";
+      const h3 = el("div"); h3.style.fontFamily = "'Space Grotesk',sans-serif"; h3.style.fontWeight = "600"; h3.style.fontSize = "13.5px"; h3.style.marginBottom = "10px"; h3.innerHTML = q.part1.prompt;
+      box.appendChild(h3);
+      const list = el("div", "chk-list");
+      q.part1.options.forEach(opt => {
+        const lbl = el("label", "chk"); lbl.style.fontFamily = "'IBM Plex Mono',monospace"; lbl.style.fontSize = "12px";
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = "p1"; inp.value = opt; inp.checked = st.p1 === opt;
+        inp.addEventListener("change", () => { st.p1 = opt; clearFeedback(); });
+        const span = el("span", null, opt);
+        const badge = el("span", "badge");
+        if (st.checked && inp.checked) { const ok = opt === q.part1.answer; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+        lbl.append(inp, span, badge);
+        list.appendChild(lbl);
+      });
+      box.appendChild(list);
+      partWrap.appendChild(box);
+    } else {
+      const panel = el("div", "term-panel"); panel.style.marginBottom = "18px";
+      const rh = el("div"); rh.style.background = "#0d6efd"; rh.style.color = "#fff"; rh.style.padding = "10px 16px"; rh.style.fontWeight = "650"; rh.style.fontSize = ".9rem"; rh.textContent = q.part2.label;
+      const list = el("ul", "cmdlist");
+      q.part2.commands.forEach(c => list.appendChild(el("li", null, "> " + c)));
+      const note = el("div", "cmdnote", q.part2.cmdNote);
+      panel.append(rh, list, note); partWrap.appendChild(panel);
+
+      const grid = el("div", "answer-grid");
+
+      const box1 = el("div", "qbox actions-box");
+      const h1 = el("label"); h1.innerHTML = q.part2.escPrompt; box1.appendChild(h1);
+      const list1 = el("div", "chk-list");
+      q.part2.escOptions.forEach(opt => {
+        const lbl = el("label", "chk"); lbl.style.fontFamily = "'IBM Plex Mono',monospace"; lbl.style.fontSize = "11.5px"; lbl.style.whiteSpace = "pre-wrap"; lbl.style.alignItems = "flex-start";
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = "esc"; inp.value = opt; inp.checked = st.esc === opt; inp.style.marginTop = "3px";
+        inp.addEventListener("change", () => { st.esc = opt; clearFeedback(); });
+        const span = el("span", null, opt);
+        const badge = el("span", "badge"); badge.style.marginLeft = "0"; badge.style.flex = "none";
+        if (st.checked && inp.checked) { const ok = opt === q.part2.escAnswer; badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+        lbl.append(inp, span, badge);
+        list1.appendChild(lbl);
+      });
+      box1.appendChild(list1); grid.appendChild(box1);
+
+      const box2 = el("div", "qbox actions-box");
+      const h2 = el("label"); h2.innerHTML = q.part2.remPrompt; box2.appendChild(h2);
+      const list2 = el("div", "chk-list");
+      q.part2.remOptions.forEach(opt => {
+        const lbl = el("label", "chk");
+        const inp = document.createElement("input"); inp.type = "checkbox"; inp.name = "rem"; inp.value = opt; inp.checked = st.rem.includes(opt);
+        inp.addEventListener("change", () => { st.rem = [...list2.querySelectorAll("input:checked")].map(x => x.value); clearFeedback(); });
+        const span = el("span", null, opt);
+        const badge = el("span", "badge");
+        if (st.checked && inp.checked) { const ok = q.part2.remAnswers.includes(opt); badge.classList.add(ok ? "correct" : "incorrect"); badge.textContent = ok ? "Correct" : "Incorrect"; }
+        lbl.append(inp, span, badge);
+        list2.appendChild(lbl);
+      });
+      box2.appendChild(list2); grid.appendChild(box2);
+
+      partWrap.appendChild(grid);
+    }
+  }
+
+  function clearFeedback() {
+    st.checked = false;
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+    renderPart();
+  }
+
+  function doSubmit() {
+    const p1Pts = st.p1 === q.part1.answer ? 1 : 0;
+    const escPts = st.esc === q.part2.escAnswer ? 1 : 0;
+    const good = st.rem.filter(x => q.part2.remAnswers.includes(x)).length, bad = st.rem.length - good;
+    const remPts = Math.max(0, good - bad);
+    st.checked = true;
+    renderPart();
+    setPill(pill, p1Pts + escPts + remPts, 2 + q.part2.remAnswers.length);
+    analysisBox.classList.add("show");
+  }
+
+  function doShow() {
+    st.p1 = q.part1.answer; st.esc = q.part2.escAnswer; st.rem = q.part2.remAnswers.slice();
+    doSubmit();
+  }
+
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function makeSelect(options, value, onChange, label) {
+  const sel = document.createElement("select");
+  sel.className = "cell-select";
+  sel.setAttribute("aria-label", label);
+  const blank = document.createElement("option"); blank.value = ""; blank.textContent = "Select"; sel.appendChild(blank);
+  options.forEach(o => { const opt = document.createElement("option"); opt.value = o; opt.textContent = o; sel.appendChild(opt); });
+  sel.value = value;
+  sel.addEventListener("change", () => onChange(sel.value));
+  return sel;
+}
+
+function sectionHead(sec, titleText, subText) {
+  if (titleText) sec.appendChild(el("h2", null, titleText));
+  if (subText) sec.appendChild(el("div", "sub", subText));
+}
+
+function buildActions(onSubmit, onShow, onReset) {
+  const row = el("div", "actions");
+  const submitBtn = el("button", "btn btn-primary", "Submit"); submitBtn.type = "button";
+  const showBtn = el("button", "btn btn-ghost", "Show Answer"); showBtn.type = "button";
+  const resetBtn = el("button", "btn btn-ghost", "Reset"); resetBtn.type = "button";
+  const pill = el("span", "score-pill");
+  submitBtn.addEventListener("click", onSubmit);
+  showBtn.addEventListener("click", onShow);
+  resetBtn.addEventListener("click", onReset);
+  row.append(submitBtn, showBtn, resetBtn, pill);
+  return { row, pill };
+}
+
+function setPill(pill, points, total) {
+  pill.textContent = `${points} / ${total} correct`;
+  pill.className = "score-pill show " + (points === total ? "full" : (points > 0 ? "partial" : ""));
+}
+
+function buildAnalysis(html) {
+  const a = el("div", "analysis");
+  a.appendChild(el("h3", null, "Explanation"));
+  const body = el("div"); body.innerHTML = html;
+  a.appendChild(body);
+  return a;
+}
+
+/* ============================================================
+   STATE
+============================================================ */
+const EMBED_FRAMES = {};
+let EMBED_ACTIVE = null;
+function bodyEmbed(q, st, stage){
+  const sec = el("div","section");
+  const frame = document.createElement("iframe");
+  frame.setAttribute("data-embed", q.id);
+  frame.style.cssText = "width:100%;border:1px solid #243041;border-radius:12px;background:#0f1115;display:block;";
+  frame.height = (st && st.frameH) ? st.frameH : (q.height || 1200);
+  frame.srcdoc = q.html;
+  EMBED_ACTIVE = { id:q.id, frame:frame, st:st };
+  sec.appendChild(frame);
+  stage.appendChild(sec);
+}
+window.addEventListener("message", function(ev){
+  const d = ev.data || {};
+  if(d.type === "pbq-score"){
+    const idx = questions.findIndex(x => x.id === d.id);
+    if(idx >= 0 && states[idx]){ states[idx].score = d.score; states[idx].max = d.max; }
+  } else if(d.type === "pbq-height"){
+    if(EMBED_ACTIVE && EMBED_ACTIVE.id === d.id){ EMBED_ACTIVE.frame.height = d.h; if(EMBED_ACTIVE.st) EMBED_ACTIVE.st.frameH = d.h; }
+  }
+});
+function freshState(q) {
+  if (q.type === "table") return { rows: q.rows.map(() => ({ vuln: "", remed: "" })), checked: false };
+  if (q.type === "match") return { ans: {}, checked: false };
+  if (q.type === "mcq") return { choice: null, checked: false };
+  if (q.type === "embed") return { score: null, max: q.max, frameH: q.height || 1200, checked: false };
+  if (q.type === "multi") return { tab: 0, ans: {}, checked: false };
+  if (q.type === "sim") return { open: null, tab: "vuln", ans: { vuln: "", rem: [] }, checked: false };
+  if (q.type === "hotspot") return { sel: [], tool: "", checked: false };
+  if (q.type === "recon2") return { tab: 0, p1: "", esc: "", rem: [], checked: false };
+  return { checked: false };
+}
+const MCQS = [];
+function seededShuffle(arr, seed) {
+  const a = arr.map((v, i) => i); let s = seed * 9301 + 49297;
+  for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const MCQ_POS = [1, 0, 2, 3, 3, 1, 2, 0, 2, 0, 3, 1, 3, 0, 1, 2, 2, 1, 0, 3, 1, 0, 3, 2, 1, 2, 3, 0, 0, 2, 3, 1, 2, 3, 0, 1, 2, 0, 3, 1, 3, 0, 1, 2, 1, 0, 2, 3, 3, 2, 0, 1, 3, 0, 2, 1, 1, 3, 2, 0, 2, 1, 0, 3, 1, 3, 0, 2, 2, 1, 0, 3, 1, 3, 0, 2, 3, 0, 1, 2, 3, 1, 0, 2, 3, 1, 2, 0, 3, 2, 1, 0, 1, 2, 0, 3, 2, 3, 0, 1];  /* balanced A-D positions for the correct answer */
+MCQS.forEach((m, i) => {
+  const others = seededShuffle(m.options, i + 7).filter(k => k !== m.answer);
+  const order = others.slice(); order.splice(MCQ_POS[i % MCQ_POS.length], 0, m.answer);
+  questions.push({
+    type: "mcq", kind: "Multiple choice", title: m.topic, domain: m.domain,
+    stem: m.stem,
+    options: order.map(k => m.options[k]),
+    answer: order.indexOf(m.answer),
+    scenario: [m.stem, "Select the <strong>one</strong> best answer, then click <strong>Submit</strong>."],
+    explain: `<p>${m.explain}</p>`
+  });
+});
+
+/* ============================================================
+   TYPE: mcq — single-answer multiple choice
+============================================================ */
+function bodyMcq(q, st, stage) {
+  const sec = el("div", "section mcq");
+  const stem = el("p", "mcq-stem"); stem.innerHTML = q.stem; sec.appendChild(stem);
+
+  const list = el("div", "chk-list mcq-list");
+  const items = [];
+  q.options.forEach((txt, i) => {
+    const lbl = el("label", "chk");
+    const r = document.createElement("input"); r.type = "radio"; r.name = "mcq-" + current; r.value = i;
+    r.checked = st.choice === i;
+    r.addEventListener("change", () => { st.choice = i; clearFeedback(); });
+    const letter = el("span", "mcq-letter", String.fromCharCode(65 + i));
+    const t = el("span", "mcq-text"); t.innerHTML = txt;
+    const badge = el("span", "badge");
+    lbl.append(r, letter, t, badge);
+    list.appendChild(lbl); items.push({ r, badge, lbl });
+  });
+  sec.appendChild(list);
+
+  const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
+  sec.appendChild(actionsRow);
+  const analysisBox = buildAnalysis(q.explain);
+  sec.appendChild(analysisBox);
+  stage.appendChild(sec);
+
+  function clearFeedback() {
+    st.checked = false;
+    items.forEach(it => { it.badge.className = "badge"; it.badge.textContent = ""; it.lbl.classList.remove("mcq-right", "mcq-wrong"); });
+    pill.classList.remove("show", "full", "partial");
+    analysisBox.classList.remove("show");
+  }
+  function doSubmit() {
+    clearFeedback();
+    if (st.choice === null) { pill.textContent = "Select an answer first"; pill.className = "score-pill show"; return; }
+    const ok = st.choice === q.answer;
+    items.forEach((it, i) => {
+      if (i === q.answer) { it.badge.className = "badge correct"; it.badge.textContent = "Correct answer"; it.lbl.classList.add("mcq-right"); }
+      else if (i === st.choice) { it.badge.className = "badge incorrect"; it.badge.textContent = "Your answer"; it.lbl.classList.add("mcq-wrong"); }
+    });
+    st.checked = true;
+    setPill(pill, ok ? 1 : 0, 1);
+    analysisBox.classList.add("show");
+  }
+  function doShow() { st.choice = q.answer; items[q.answer].r.checked = true; doSubmit(); }
+  function doReset() { states[current] = freshState(q); renderQuestion(); }
+}
+
+const BASE_QUESTIONS = questions.slice();
+let states = questions.map(q => freshState(q));
+let MODE = "practice";
+const EXAM_PASS = 75;
+
+/* ============================================================
+   GLOBAL CONTROLLER
+============================================================ */
+let current = 0;
+const flagged = new Set();
+let timerSeconds = 90 * 60;
+let timerInterval = null;
+
+function formatTimer(s) {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+function tickTimer() {
+  if (timerSeconds > 0) timerSeconds--;
+  $("examTimerText").textContent = "Time Remaining " + formatTimer(timerSeconds);
+  if (timerSeconds <= 0) { clearInterval(timerInterval); timerInterval = null; if (MODE === "exam") finishExam(true); }
+}
+function startTimer() {
+  if (timerInterval) return;
+  $("examTimerText").textContent = "Time Remaining " + formatTimer(timerSeconds);
+  timerInterval = setInterval(tickTimer, 1000);
+}
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function openQRead() { $("qreadOverlay").classList.add("show"); }
+function closeQRead() { $("qreadOverlay").classList.remove("show"); }
+
+function renderQuestion() {
+  const q = questions[current], st = states[current];
+
+  $("examCounterText").textContent = (current + 1) + " of " + questions.length;
+  $("examFlagBtn").classList.toggle("flagged", flagged.has(current));
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").disabled = current === questions.length - 1;
+  $("finishBtn").classList.toggle("on-last", current === questions.length - 1);
+
+  $("briefTitle").firstChild && ($("briefTitle").firstChild.textContent = "");
+  $("briefTitle").childNodes[0] ? ($("briefTitle").childNodes[0].nodeValue = q.title + " ") : null;
+  // rebuild title text node safely
+  const titleEl = $("briefTitle");
+  titleEl.textContent = "";
+  titleEl.appendChild(document.createTextNode(q.title + " "));
+  const chip = el("span", "sev-chip", q.kind.toUpperCase());
+  titleEl.appendChild(chip);
+
+  const qbody = $("qreadBody"); qbody.innerHTML = "";
+  q.scenario.forEach(t => { const p = el("p"); p.innerHTML = t; qbody.appendChild(p); });
+  closeQRead();
+
+  document.querySelector(".brief").style.display = (q.type === "mcq") ? "none" : "";
+  const stage = $("stage"); stage.innerHTML = "";
+  if (q.type === "table") bodyTable(q, st, stage);
+  else if (q.type === "match") bodyMatch(q, st, stage);
+  else if (q.type === "mcq") bodyMcq(q, st, stage);
+  else if (q.type === "multi") bodyMulti(q, st, stage);
+  else if (q.type === "sim") bodySim(q, st, stage);
+  else if (q.type === "hotspot") bodyHotspot(q, st, stage);
+  else if (q.type === "recon2") bodyRecon(q, st, stage);
+  else if (q.type === "embed") bodyEmbed(q, st, stage);
+
+  $("examScroll").scrollTop = 0;
+}
+
+function goTo(i) { current = i; renderQuestion(); }
+
+function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function startMode(mode) {
+  MODE = mode;
+  const pbqs = BASE_QUESTIONS.filter(q => q.type !== "mcq");
+  const mcqs = BASE_QUESTIONS.filter(q => q.type === "mcq");
+  questions = (mode === "exam") ? pbqs.concat(shuffled(mcqs)) : BASE_QUESTIONS.slice();
+  states = questions.map(q => freshState(q));
+  flagged.clear();
+  document.body.classList.toggle("exam-mode", mode === "exam");
+  document.body.classList.toggle("practice-mode", mode === "practice");
+  $("landingScreen").style.display = "none";
+  $("resultsScreen").style.display = "none";
+  document.body.classList.add("has-exam-chrome");
+  $("examChrome").style.display = "block";
+  $("examScroll").style.display = "block";
+  $("examBottom").style.display = "flex";
+  stopTimer();
+  if (mode === "exam") { timerSeconds = 90 * 60; startTimer(); }
+  else { $("examTimerText").textContent = "Practice mode"; }
+  if (window.gtag) gtag("event", "start_" + mode, { page: "Network-Plus" });
+  goTo(0);
+}
+
+function hideExamChrome() {
+  document.body.classList.remove("has-exam-chrome");
+  $("examChrome").style.display = "none";
+  $("examScroll").style.display = "none";
+  $("examBottom").style.display = "none";
+  stopTimer();
+  closeQRead();
+  document.querySelectorAll(".ddos-win").forEach(w => w.remove());
+}
+function showLanding() { hideExamChrome(); $("resultsScreen").style.display = "none"; $("landingScreen").style.display = "block"; window.scrollTo(0, 0); }
+
+/* ---- grading without revealing ---- */
+function gradeQuestion(q, st) {
+  if (q.type === "mcq") return { pts: st.choice === q.answer ? 1 : 0, max: 1, answered: st.choice !== null };
+  if (q.type === "embed") return { pts: st.score || 0, max: q.max || 1, answered: st.score != null };
+  if (q.type === "table") { let p = 0; q.rows.forEach((r, i) => { const c = st.rows[i] || {}; if (c.vuln === r.vuln) p++; if (c.remed === r.remed) p++; }); return { pts: p, max: q.rows.length * 2, answered: st.rows.some(x => x.vuln || x.remed) }; }
+  if (q.type === "match") { let p = 0; q.rows.forEach((r, i) => { if (st.ans[i] === r.answer) p++; }); return { pts: p, max: q.rows.length, answered: Object.keys(st.ans).length > 0 }; }
+  if (q.type === "multi") { let p = 0, m = 0, ans = false; q.blocks.forEach((b, bi) => { const r = blockResult(b, st.ans[bi]); p += r.points; m += r.total; const a = st.ans[bi]; if (a != null && (Array.isArray(a) ? a.length : a !== "")) ans = true; }); return { pts: p, max: m, answered: ans }; }
+  if (q.type === "sim") { const v = st.ans.vuln === q.vuln.answer ? 1 : 0; const good = st.ans.rem.filter(x => q.rem.answers.includes(x)).length, bad = st.ans.rem.length - good; return { pts: v + Math.max(0, good - bad), max: 1 + q.rem.answers.length, answered: st.ans.vuln !== "" || st.ans.rem.length > 0 }; }
+  if (q.type === "hotspot") { const good = st.sel.filter(i => q.remove.includes(i)).length, bad = st.sel.length - good; return { pts: Math.max(0, good - bad) + (st.tool === q.tool.answer ? 1 : 0), max: q.remove.length + 1, answered: st.sel.length > 0 || st.tool !== "" }; }
+  if (q.type === "recon2") { const p1 = st.p1 === q.part1.answer ? 1 : 0; const esc = st.esc === q.part2.escAnswer ? 1 : 0; const good = st.rem.filter(x => q.part2.remAnswers.includes(x)).length, bad = st.rem.length - good; return { pts: p1 + esc + Math.max(0, good - bad), max: 2 + q.part2.remAnswers.length, answered: st.p1 !== "" || st.esc !== "" || st.rem.length > 0 }; }
+  return { pts: 0, max: 0, answered: false };
+}
+
+function askConfirm(title, text, okLabel, onOk) {
+  $("cmTitle").textContent = title; $("cmText").textContent = text; $("cmOk").textContent = okLabel;
+  $("cmOverlay").classList.add("show");
+  $("cmOk").onclick = () => { $("cmOverlay").classList.remove("show"); onOk(); };
+}
+$("cmCancel").addEventListener("click", () => $("cmOverlay").classList.remove("show"));
+
+function finishExam(timeUp) {
+  let pts = 0, max = 0, unanswered = 0;
+  const doms = {};
+  questions.forEach((q, i) => {
+    const g = gradeQuestion(q, states[i]);
+    pts += g.pts; max += g.max; if (!g.answered) unanswered++;
+    const d = q.type === "mcq" ? q.domain : "Performance-based questions";
+    doms[d] = doms[d] || { pts: 0, max: 0 }; doms[d].pts += g.pts; doms[d].max += g.max;
+  });
+  const pct = Math.round((pts / max) * 100), pass = pct >= EXAM_PASS;
+  hideExamChrome();
+  $("rsTitle").textContent = timeUp ? "Time's up" : "Your score";
+  $("rsPct").textContent = pct + "%";
+  $("rsVerdict").textContent = pass ? "PASS" : "NOT YET";
+  $("rsVerdict").className = pass ? "pass" : "fail";
+  $("rsSub").textContent = `${pts} of ${max} points · passing target ${EXAM_PASS}% · ${unanswered} question${unanswered === 1 ? "" : "s"} unanswered · time used ${formatTimer(90 * 60 - timerSeconds)}`;
+  const order = ["Performance-based questions"].concat(Object.keys(doms).filter(d => d !== "Performance-based questions"));
+  $("rsDomains").innerHTML = "";
+  order.filter(d => doms[d]).forEach(d => {
+    const v = doms[d], p = Math.round((v.pts / v.max) * 100);
+    const card = el("div", "rs-dom");
+    card.innerHTML = `<div class="rs-dom-top"><span>${d}</span><b>${p}%</b></div><div class="rs-bar"><i style="width:${p}%"></i></div><small>${v.pts} / ${v.max} points</small>`;
+    $("rsDomains").appendChild(card);
+  });
+  $("landingScreen").style.display = "none";
+  $("resultsScreen").style.display = "block";
+  window.scrollTo(0, 0);
+  if (window.gtag) gtag("event", "finish_exam", { page: "Network-Plus", score: pct, passed: pass, time_up: !!timeUp });
+}
+
+$("practiceBtn").addEventListener("click", () => startMode("practice"));
+$("beginBtn").addEventListener("click", () => startMode("exam"));
+$("retakeBtn").addEventListener("click", () => startMode("exam"));
+$("toPracticeBtn").addEventListener("click", () => startMode("practice"));
+$("rsHomeBtn").addEventListener("click", showLanding);
+$("finishBtn").addEventListener("click", () => {
+  const un = questions.filter((q, i) => !gradeQuestion(q, states[i]).answered).length;
+  askConfirm("Finish exam?", un ? `You have ${un} unanswered question${un === 1 ? "" : "s"}. Once you finish, you can't change your answers.` : "All questions are answered. Once you finish, you can't change your answers.", "Finish exam", () => finishExam(false));
+});
+function leaveToMenu() {
+  if (MODE === "exam") askConfirm("Leave the exam?", "Your progress and timer will be lost.", "Leave exam", showLanding);
+  else showLanding();
+}
+$("homeBtn").addEventListener("click", leaveToMenu);
+$("menuBtn").addEventListener("click", leaveToMenu);
+
+$("examFlagBtn").addEventListener("click", () => {
+  if (flagged.has(current)) flagged.delete(current); else flagged.add(current);
+  $("examFlagBtn").classList.toggle("flagged", flagged.has(current));
+});
+$("prevBtn").addEventListener("click", () => { if (current > 0) goTo(current - 1); });
+$("nextBtn").addEventListener("click", () => { if (current < questions.length - 1) goTo(current + 1); });
+$("qreadBtn").addEventListener("click", openQRead);
+$("qreadClose").addEventListener("click", closeQRead);
+$("qreadOverlay").addEventListener("click", (e) => { if (e.target === $("qreadOverlay")) closeQRead(); });
+
+
+(function(){ var n = questions.filter(q => q.type !== "mcq").length, m = questions.filter(q => q.type === "mcq").length; $("pbqCount").textContent = n; var ms = $("mcqStat"); if (m > 0) { $("mcqCount").textContent = m; if (ms) ms.style.display = ""; } else if (ms) ms.style.display = "none"; })();
+$("waBtn").addEventListener("click", () => { if (window.gtag) gtag("event", "click_whatsapp", { page: "Network-Plus" }); });
+$("pmMail").addEventListener("click", () => { if (window.gtag) gtag("event", "click_premium_email", { page: "Network-Plus" }); });
+$("coffeeBtn").addEventListener("click", () => { if (window.gtag) gtag("event", "click_coffee", { page: "Network-Plus" }); });
+</script>
+
+
+
+</body></html>
